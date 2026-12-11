@@ -1,0 +1,482 @@
+/*
+ * One fixed panel. High salience when unrecorded, quiet when done.
+ *
+ * Namespaced `lsb-` throughout because this renders inside somebody else's
+ * application: an unprefixed class here would inherit or clobber the host
+ * page's styling in ways that change with their next deploy.
+ */
+.lsb-panel {
+  /*
+   * Bottom-left, and draggable from there.
+   *
+   * This was pinned to the top-right at a fixed offset, and no offset was ever
+   * right: 96px overlapped Starlink's own sidebar controls, 160px still did,
+   * and the next number would have been another guess about a layout that
+   * changes when they redeploy. The bottom-left corner is out of the way of
+   * everything the host page puts along its top, and the supplier drags it from
+   * there to wherever they actually want it.
+   *
+   * Logical edges, so the default corner is correct under the RTL this panel
+   * renders in. A dragged position overrides both with inline `left`/`top` —
+   * see `placeAt()` — because `render()` reassigns `className` on every draw and
+   * would wipe a class-based position.
+   */
+  position: fixed;
+  inset-inline-start: 16px;
+  inset-block-end: 16px;
+  z-index: 2147483000;
+  inline-size: 316px;
+  /* Room to grow upward from the bottom edge, with a gap top and bottom. Long
+     content scrolls inside the panel rather than off the viewport. */
+  max-block-size: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #10243a;
+  font: 13px/1.6 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  box-shadow: 0 10px 34px rgba(8, 22, 40, .22);
+  border-inline-start: 5px solid #9aa7b4;
+}
+
+.lsb-panel.lsb-warn  { border-inline-start-color: #d98207; background: #fffaf1; }
+.lsb-panel.lsb-done  { border-inline-start-color: #1f9254; }
+.lsb-panel.lsb-error { border-inline-start-color: #c0392b; background: #fff5f4; }
+.lsb-panel.lsb-idle  { opacity: .96; }
+
+.lsb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 8px;
+}
+
+.lsb-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #eef1f4;
+  color: #46586b;
+}
+.lsb-warn  .lsb-badge { background: #fdecd2; color: #8a5200; }
+.lsb-done  .lsb-badge { background: #dff3e7; color: #146b3d; }
+.lsb-error .lsb-badge { background: #fadbd7; color: #922c1f; }
+
+.lsb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 2px;
+}
+
+.lsb-label { color: #64748b; font-size: 12px; white-space: nowrap; }
+
+/* An ACC is 24 characters and must not be truncated: it is the identity of the
+   thing being paid for, and a supplier checking it by eye needs all of it. */
+.lsb-value {
+  font-weight: 600;
+  text-align: end;
+  word-break: break-all;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+.lsb-title { font-size: 13px; }
+
+/* The grip. Deliberately small and quiet — an affordance, not a feature. */
+.lsb-grip {
+  cursor: grab;
+  user-select: none;
+  /* The pointer gesture is ours; the browser must not also read it as a scroll
+     or a text selection. */
+  touch-action: none;
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1;
+  padding-inline-end: 2px;
+}
+
+.lsb-grip:active { cursor: grabbing; }
+
+/*
+ * While dragging, the panel must not eat the pointer.
+ *
+ * Without this the pointer lands on the panel's own children as it moves and
+ * the gesture stutters; the grip keeps its own events because capture is set on
+ * it. Text selection is suppressed for the same reason it is on the grip.
+ */
+.lsb-panel.lsb-dragging {
+  user-select: none;
+  cursor: grabbing;
+}
+
+.lsb-panel.lsb-dragging .lsb-body,
+.lsb-panel.lsb-dragging input,
+.lsb-panel.lsb-dragging button,
+.lsb-panel.lsb-dragging select { pointer-events: none; }
+
+/*
+ * Narrow viewports: dragging a 316px panel around a 360px screen is not a
+ * feature. It fits the width, keeps its corner, and still scrolls internally.
+ */
+@media (max-width: 420px) {
+  .lsb-panel {
+    inline-size: calc(100vw - 32px);
+    max-block-size: calc(100vh - 24px);
+  }
+}
+
+/*
+ * The identity strip: ACC and the mailbox, paired and small.
+ *
+ * They were two full-width rows with the same weight as the amount, which is
+ * how a form ends up with no centre. They are context to glance at, so they sit
+ * side by side above the decision and take a third of the vertical space.
+ */
+.lsb-identity {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-block: 10px 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f4f7fa;
+}
+
+.lsb-identity-cell { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+
+/* A third cell appears only on an admin login, where the resolved billing
+   account is not derivable from the address above it. It takes the full row
+   rather than leaving a ragged half-empty column. */
+.lsb-identity-cell:nth-child(3) { grid-column: 1 / -1; }
+
+.lsb-identity-value {
+  font-weight: 700;
+  font-size: 12px;
+  /* An ACC and a mailbox are both long and neither may be re-wrapped into
+     something that reads as a different value. */
+  overflow-wrap: anywhere;
+}
+
+.lsb-field { margin-block: 10px 8px; }
+
+/* The amount: the one thing on this panel the supplier actually decides. */
+.lsb-amount-field { margin-block: 12px; }
+
+.lsb-amount-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-block-start: 4px;
+  padding: 4px 10px;
+  border: 2px solid #1f6feb;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.lsb-currency-mark { font-size: 20px; font-weight: 700; color: #1f6feb; }
+
+.lsb-amount {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0;
+  padding: 6px 0;
+  font: 700 26px/1.2 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  color: #10243a;
+  background: transparent;
+  /* Digits stay LTR inside an RTL panel: a right-to-left `115` is `511`. */
+  direction: ltr;
+  text-align: start;
+}
+
+.lsb-amount:focus { outline: none; }
+.lsb-amount-wrap:focus-within { box-shadow: 0 0 0 3px rgba(31, 111, 235, .16); }
+.lsb-amount:disabled { color: #64748b; }
+
+.lsb-select-block { inline-size: 100%; margin-block-start: 4px; }
+
+/* Billing month and provider currency: true, and true in the background. */
+.lsb-meta {
+  display: flex;
+  gap: 12px;
+  margin-block: 8px;
+  font-size: 11px;
+}
+
+.lsb-meta-cell { display: flex; gap: 4px; align-items: baseline; }
+.lsb-meta-cell .lsb-value { font-size: 11px; font-weight: 600; }
+
+.lsb-btn-primary { margin-block-start: 4px; font-size: 14px; padding: 11px 12px; }
+
+/* The receipt. Present only after a commit, and never in place of the form. */
+.lsb-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-block-start: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #dff3e7;
+  color: #12603a;
+}
+
+.lsb-confirm-amount { font-size: 20px; font-weight: 700; direction: ltr; text-align: start; }
+.lsb-confirm-line { font-size: 11px; opacity: .85; overflow-wrap: anywhere; }
+
+/* The day's three numbers, stated rather than hidden behind a toggle. */
+.lsb-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-block: 8px;
+}
+
+.lsb-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 4px;
+  border-radius: 9px;
+  background: #f4f7fa;
+  text-align: center;
+}
+
+.lsb-stat-value { font-size: 15px; font-weight: 700; direction: ltr; }
+.lsb-stat-label { font-size: 10px; color: #64748b; }
+
+.lsb-daily-title { display: flex; flex-direction: column; gap: 1px; }
+.lsb-daily-date { font-size: 11px; font-weight: 400; color: #64748b; }
+
+.lsb-input {
+  inline-size: 100%;
+  margin-block-start: 4px;
+  padding: 9px 11px;
+  border: 1px solid #c6d0da;
+  border-radius: 9px;
+  font: 600 16px/1.2 inherit;
+  direction: ltr;
+  text-align: start;
+  box-sizing: border-box;
+}
+.lsb-input:focus { outline: 2px solid #1f6feb; outline-offset: 1px; }
+
+/*
+ * Every colour stated, because this panel is NOT in a document we control.
+ *
+ * There is no shadow DOM: `styles.css` is injected as a content-script
+ * stylesheet into starlink.com, so these elements sit in the host page's DOM
+ * and inherit from the host page's CSS. This rule declared a white background
+ * and no `color`, so starlink.com decided the text — and on their theme that is
+ * near-white, which is how the operation dropdown came to render white on white
+ * and read as empty until the pointer crossed an entry and the browser painted
+ * its own hover colours.
+ *
+ * The closed control was always fine, which is why it survived review: the bug
+ * is entirely in the option POPUP below.
+ */
+.lsb-select {
+  padding: 5px 8px;
+  border: 1px solid #c6d0da;
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+  color: #10243a;
+}
+
+/*
+ * The option list, stated explicitly in every state.
+ *
+ * `.lsb-panel .lsb-select option` is specificity (0,2,1): a host-page rule
+ * would need two classes AND the element merely to tie. That is the defence
+ * this stylesheet has always used — it contains no `!important` anywhere, and
+ * reaching for one here would start an arms race with a page we do not own.
+ *
+ * `:checked` and `:disabled` are included because a rule that only fixes the
+ * resting state leaves the selected entry unreadable, which is the state the
+ * supplier looks at most.
+ */
+.lsb-panel .lsb-select option {
+  background-color: #fff;
+  color: #10243a;
+}
+
+.lsb-panel .lsb-select option:checked {
+  background-color: #e8eef5;
+  color: #10243a;
+}
+
+.lsb-panel .lsb-select option:disabled {
+  color: #7b8794;
+}
+
+.lsb-btn {
+  inline-size: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #10243a;
+  color: #fff;
+  font: 700 14px/1 inherit;
+  cursor: pointer;
+}
+.lsb-btn:disabled { opacity: .55; cursor: default; }
+
+.lsb-note { margin-block: 6px 0; font-size: 12px; color: #526478; }
+.lsb-msg  { font-weight: 600; color: #8a3a2f; }
+
+/* ---- حسبة اليوم and the day's invoice evidence -------------------------- */
+
+.lsb-daily {
+  margin-block-start: 12px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid #e4e9ee;
+}
+
+.lsb-daily-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 6px;
+}
+
+.lsb-link {
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #1f6feb;
+  font: 600 12px/1 inherit;
+  cursor: pointer;
+}
+.lsb-link:disabled { opacity: .5; cursor: default; }
+
+/*
+ * The evidence line. It states a fact rather than shouting one — the owner
+ * asked for something hard to forget and explicitly not for repeated alerts, so
+ * the colour carries the urgency and the text stays a sentence.
+ */
+.lsb-evidence {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block: 6px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: #f2f5f8;
+}
+.lsb-evidence-missing { background: #fdecd2; color: #7a4900; font-weight: 600; }
+.lsb-evidence-ok      { background: #dff3e7; color: #146b3d; }
+
+/* The picker is driven by the visible button; it never renders itself. */
+.lsb-file { display: none; }
+
+.lsb-btn-soft { background: #33475e; }
+
+.lsb-sub {
+  margin-block: 8px 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: .02em;
+}
+
+.lsb-group { font-weight: 600; }
+.lsb-indent { padding-inline-start: 14px; }
+.lsb-indent .lsb-label { color: #7c8b9b; }
+
+.lsb-grand {
+  margin-block-start: 8px;
+  padding-block-start: 7px;
+  border-block-start: 1px solid #e4e9ee;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.lsb-rare .lsb-value { color: #8a5200; }
+.lsb-rare-note { margin-block: 0 4px; color: #8a5200; font-size: 11px; }
+
+/*
+ * The Needs Review queue.
+ *
+ * Same visual weight as the day section deliberately: it is supporting
+ * information, not a second product. The amount box stays the loudest thing on
+ * the panel, which is the whole point of the panel.
+ */
+.lsb-review {
+  margin-block-start: 12px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid #e4e9ee;
+}
+
+.lsb-review-row {
+  margin-block-start: 8px;
+  padding: 8px;
+  border: 1px solid #e4e9ee;
+  border-radius: 10px;
+  background: #fbfcfd;
+}
+
+.lsb-review-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lsb-review-acc { font: 600 12px/1.3 inherit; color: #1f2937; word-break: break-all; }
+.lsb-review-amount { font: 700 13px/1 inherit; color: #14532d; }
+
+.lsb-review-proposal {
+  margin-block-start: 8px;
+  padding-block-start: 8px;
+  border-block-start: 1px dashed #e4e9ee;
+}
+
+.lsb-review-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-start: 8px;
+}
+
+/*
+ * The supplier's manual cycle start.
+ *
+ * Present only for accounts Starlink publishes no cycle for, so it is styled to
+ * read as an exception rather than as part of the ordinary form: the same card
+ * language as the day section, with a warm border that says "this one needs a
+ * decision from you" without redesigning anything around it.
+ */
+.lsb-fallback {
+  margin-block-start: 12px;
+  padding: 10px;
+  border: 1px solid #f0d9a8;
+  border-radius: 10px;
+  background: #fffaf0;
+}
+
+.lsb-fallback-title { font: 600 12px/1.4 inherit; color: #7a5200; }
+
+.lsb-fallback-row {
+  display: flex;
+  gap: 8px;
+  margin-block-start: 8px;
+}
+
+.lsb-fallback-cell { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+
+.lsb-select {
+  width: 100%;
+  padding: 5px 6px;
+  border: 1px solid #d9e0e7;
+  border-radius: 8px;
+  background: #fff;
+  font: 500 13px/1.2 inherit;
+  color: #1f2937;
+}

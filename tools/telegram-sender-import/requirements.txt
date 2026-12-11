@@ -1,0 +1,5 @@
+# Resolving a public @username to a numeric id needs a USER session; a bot
+# token cannot look a stranger up. Telethon is the mature MTProto client.
+telethon>=1.36,<2
+# Only for reading .xlsx rosters. A .csv roster needs nothing beyond stdlib.
+openpyxl>=3.1,<4

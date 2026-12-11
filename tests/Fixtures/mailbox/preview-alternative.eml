@@ -1,0 +1,16 @@
+From: Starlink <no-reply@starlink.com>
+Subject: Service update
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="ALT-a1"
+
+--ALT-a1
+Content-Type: text/plain; charset="UTF-8"
+
+The plain part, which is the one a preview should show.
+
+--ALT-a1
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><p>The HTML part.</p></body></html>
+
+--ALT-a1--

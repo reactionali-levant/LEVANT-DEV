@@ -1,0 +1,51 @@
+:root { color-scheme: light; }
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  background: #f2f5f8;
+  font: 14px/1.7 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  color: #10243a;
+}
+
+.card {
+  max-inline-size: 460px;
+  margin-inline: auto;
+  padding: 26px 28px 30px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(8, 22, 40, .10);
+}
+
+h1 { margin: 0 0 4px; font-size: 20px; }
+.sub { margin: 0 0 18px; color: #64748b; font-size: 13px; }
+
+.field { display: block; margin-block-end: 14px; }
+.field > span { display: block; margin-block-end: 5px; font-size: 12px; color: #526478; }
+
+.field input {
+  inline-size: 100%;
+  padding: 10px 12px;
+  border: 1px solid #c6d0da;
+  border-radius: 10px;
+  font: inherit;
+  box-sizing: border-box;
+}
+.field input:focus { outline: 2px solid #1f6feb; outline-offset: 1px; }
+
+.actions { display: flex; gap: 10px; margin-block-start: 6px; }
+
+button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #10243a;
+  color: #fff;
+  font: 600 14px/1 inherit;
+  cursor: pointer;
+}
+button.ghost { background: #eef1f4; color: #46586b; }
+
+.status { min-block-size: 20px; margin-block: 14px 4px; font-size: 13px; font-weight: 600; }
+.status.ok { color: #1f9254; }
+.status.error { color: #c0392b; }

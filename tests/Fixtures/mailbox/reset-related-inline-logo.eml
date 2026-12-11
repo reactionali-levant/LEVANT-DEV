@@ -1,0 +1,50 @@
+Return-Path: <bounces@starlink.com>
+From: Starlink <no-reply@starlink.com>
+To: m600@example.test
+Subject: Starlink Password Reset
+Date: Fri, 29 Aug 2026 10:14:02 +0000
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="OUTER-b1"
+
+--OUTER-b1
+Content-Type: multipart/alternative; boundary="INNER-b2"
+
+--INNER-b2
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+We received a request to reset your Starlink password.
+
+Set a new password:
+https://www.starlink.com/auth/set-password?code=3D9f2c1e5a-7b44-4d31-9c0e-2ab8f6d31e07&lang=3Den
+
+If you did not request this, ignore this email.
+
+--INNER-b2
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<img src=3D"cid:logo" alt=3D"Starlink" width=3D"120">
+<p>We received a request to reset your Starlink password.</p>
+<p><a href=3D"https://www.starlink.com/auth/set-password?code=3D9f2c1e5a-7b4=
+4-4d31-9c0e-2ab8f6d31e07&amp;lang=3Den">Set a new password</a></p>
+<p><a href=3D"https://www.starlink.com/legal/privacy-policy">Privacy</a> |
+<a href=3D"https://www.starlink.com/support">Support</a> |
+<a href=3D"https://www.starlink.com/unsubscribe?u=3Dabc123">Unsubscribe</a>=
+</p>
+<img src=3D"https://open.starlink-mail.com/o.gif?id=3Dxyz" width=3D"1" heig=
+ht=3D"1">
+</body></html>
+
+--INNER-b2--
+
+--OUTER-b1
+Content-Type: image/png; name="logo.png"
+Content-Transfer-Encoding: base64
+Content-ID: <logo>
+Content-Disposition: inline; filename="logo.png"
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==
+
+--OUTER-b1--

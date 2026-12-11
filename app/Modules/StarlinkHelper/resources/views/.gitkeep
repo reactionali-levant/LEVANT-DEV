@@ -1,0 +1,6 @@
+The module Manifest declares this path and ModuleRegistryTest asserts it
+exists on disk. It has no Blade files today, so git — which does not track
+empty directories — could not restore it after a `stash --include-untracked`,
+and the test failed on a repository that was otherwise clean.
+
+This file is what makes the directory survive a fresh clone.

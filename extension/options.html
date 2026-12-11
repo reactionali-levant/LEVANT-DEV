@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>الإعدادات — Levant OPS</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <h1>الإعدادات</h1>
+
+    <section>
+      <label for="api-base">رابط الخادم الداخلي</label>
+      <input id="api-base" type="url" placeholder="https://helper.company.example" autocomplete="off" spellcheck="false" />
+      <p class="help">أدخل الرابط الأساسي فقط — الإضافة ستضيف بقية المسار.</p>
+    </section>
+
+    <hr>
+
+    <section id="paired-section">
+      <h2>الإقران</h2>
+      <p id="paired-status" class="help">لم يتم الإقران بعد.</p>
+
+      <section id="pair-block">
+        <p class="help">
+          ١. افتح لوحة الأدوات الداخلية على <code id="dashboard-url">رابط الخادم</code> ثم <strong>إقران الإضافة</strong>.<br>
+          ٢. انسخ الرمز المؤلّف من ٨ أحرف (XXXX-XXXX) والصقه هنا.
+        </p>
+        <label for="pair-code">رمز الإقران</label>
+        <input id="pair-code" type="text" placeholder="XXXX-XXXX" autocomplete="off" spellcheck="false" maxlength="9" />
+        <section class="actions">
+          <button id="pair" type="button">إقران</button>
+        </section>
+      </section>
+
+      <section id="paired-block" hidden>
+        <p class="help">المفتاح مرتبط ومخزَّن محلياً.</p>
+        <button id="unpair" type="button" class="secondary">إزالة المفتاح المقترن</button>
+      </section>
+    </section>
+
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <hr>
+
+    <section id="assist-section" aria-labelledby="assist-title">
+      <h2 id="assist-title"></h2>
+      <p id="assist-intro" class="help"></p>
+      <label class="check"><input id="assist-enabled" type="checkbox"> <span id="assist-enabled-label"></span></label>
+      <p id="assist-status" class="status" aria-live="polite"></p>
+    </section>
+
+    <hr>
+
+    <section id="shortcuts-section" aria-labelledby="shortcuts-title">
+      <h2 id="shortcuts-title"></h2>
+      <p id="shortcuts-intro" class="help"></p>
+      <label class="check"><input id="shortcuts-enabled" type="checkbox"> <span id="shortcuts-enabled-label"></span></label>
+      <table class="shortcuts">
+        <thead>
+          <tr><th id="shortcuts-col-action" scope="col"></th><th id="shortcuts-col-combo" scope="col"></th><th scope="col"></th></tr>
+        </thead>
+        <tbody id="shortcuts-rows"></tbody>
+      </table>
+      <section class="actions">
+        <button id="shortcuts-reset" type="button" class="secondary"></button>
+      </section>
+      <p id="shortcuts-layout-note" class="help"></p>
+      <p id="shortcuts-os-note" class="help"></p>
+      <p id="shortcuts-status" class="status" aria-live="polite"></p>
+    </section>
+
+    <hr>
+
+    <section class="meta">
+      <h2>معرّف الإضافة</h2>
+      <p>أضِف هذا المصدر إلى <code>ALLOWED_ORIGINS</code> في الخادم:</p>
+      <code id="origin"></code>
+    </section>
+  </main>
+
+  <script src="strings.js"></script>
+  <script src="options.js"></script>
+  <script src="ops/action-catalog.js"></script>
+  <script src="ops/shortcuts.js"></script>
+  <script src="options-shortcuts.js"></script>
+</body>
+</html>

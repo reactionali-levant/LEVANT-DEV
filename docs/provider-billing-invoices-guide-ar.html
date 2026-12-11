@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل فواتير التصنيفات — LEVANT</title>
+<style>
+:root{
+  --ink:#16202b;
+  --ink-soft:#4a5a6a;
+  --ink-faint:#7c8b99;
+  --bg:#f4f6f8;
+  --card:#ffffff;
+  --line:#dde3e9;
+  --line-soft:#eaeef2;
+  --teal:#0f5f6b;
+  --teal-soft:#e6f1f2;
+  --gold:#9a7413;
+  --gold-soft:#fbf4e2;
+  --danger:#9d2f2f;
+  --danger-soft:#fbecec;
+  --ok:#1f6b45;
+  --ok-soft:#e8f4ee;
+  --radius:14px;
+  --radius-lg:20px;
+}
+
+*{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  padding:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Segoe UI","Tahoma",system-ui,-apple-system,"Noto Naskh Arabic","Arial",sans-serif;
+  font-size:17px;
+  line-height:1.95;
+  text-align:right;
+}
+
+.wrap{
+  max-width:940px;
+  margin:0 auto;
+  padding-block:0 64px;
+  padding-inline:18px;
+}
+
+/* ---------- hero ---------- */
+.hero{
+  background:var(--teal);
+  color:#fff;
+  margin-inline:-18px;
+  padding:44px 24px 38px;
+  margin-bottom:28px;
+}
+.hero-inner{max-width:940px;margin:0 auto}
+.hero .eyebrow{
+  font-size:14px;
+  letter-spacing:.06em;
+  color:#a8cdd2;
+  margin:0 0 10px;
+}
+.hero h1{
+  margin:0 0 14px;
+  font-size:34px;
+  line-height:1.4;
+  font-weight:700;
+}
+.hero p{
+  margin:0;
+  font-size:18px;
+  line-height:1.9;
+  color:#dbebed;
+  max-width:62ch;
+}
+.hero .meta{
+  margin-top:22px;
+  padding-top:16px;
+  border-top:1px solid rgba(255,255,255,.22);
+  font-size:14px;
+  color:#a8cdd2;
+}
+
+/* ---------- structure ---------- */
+section{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:26px 22px;
+  margin-bottom:22px;
+}
+section > :first-child{margin-top:0}
+section > :last-child{margin-bottom:0}
+
+h2{
+  font-size:25px;
+  line-height:1.5;
+  margin:0 0 6px;
+  font-weight:700;
+  color:var(--teal);
+}
+h2 .num{
+  display:inline-block;
+  min-width:1.9em;
+  color:var(--ink-faint);
+  font-size:17px;
+  font-weight:600;
+}
+.lede{
+  color:var(--ink-soft);
+  margin:0 0 20px;
+  font-size:16px;
+}
+h3{
+  font-size:19px;
+  margin:26px 0 8px;
+  font-weight:700;
+  color:var(--ink);
+  border-inline-start:4px solid var(--teal);
+  padding-inline-start:12px;
+}
+h4{font-size:17px;margin:18px 0 6px;font-weight:700}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-inline-start:24px}
+li{margin-bottom:9px}
+strong{font-weight:700}
+code,.mono{
+  font-family:"Consolas","Courier New",monospace;
+  background:var(--line-soft);
+  padding:2px 7px;
+  border-radius:6px;
+  font-size:.92em;
+  direction:ltr;
+  display:inline-block;
+}
+
+/* ---------- summary card ---------- */
+.minute{
+  background:var(--teal-soft);
+  border:1px solid #c5dde0;
+  border-radius:var(--radius-lg);
+  padding:24px 22px;
+  margin-bottom:22px;
+}
+.minute h2{margin-bottom:12px}
+.minute ul{margin-bottom:0}
+
+/* ---------- table of contents ---------- */
+.toc ol{
+  list-style:none;
+  padding:0;
+  margin:0;
+  counter-reset:toc;
+}
+.toc li{
+  counter-increment:toc;
+  margin:0;
+  border-bottom:1px solid var(--line-soft);
+}
+.toc li:last-child{border-bottom:0}
+.toc a{
+  display:block;
+  padding:11px 0;
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:600;
+  font-size:16px;
+}
+.toc a::before{
+  content:counter(toc) ".";
+  color:var(--ink-faint);
+  font-weight:600;
+  margin-inline-end:10px;
+}
+.toc a:hover{color:var(--teal)}
+
+/* ---------- callouts ---------- */
+.note,.warn,.example,.good{
+  border-radius:var(--radius);
+  padding:16px 18px;
+  margin:18px 0;
+  border-inline-start:5px solid;
+  font-size:16px;
+}
+.note{background:var(--teal-soft);border-color:var(--teal)}
+.warn{background:var(--danger-soft);border-color:var(--danger)}
+.example{background:var(--gold-soft);border-color:var(--gold)}
+.good{background:var(--ok-soft);border-color:var(--ok)}
+.note > :last-child,.warn > :last-child,.example > :last-child,.good > :last-child{margin-bottom:0}
+.tag{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.04em;
+  margin-bottom:7px;
+}
+.note .tag{color:var(--teal)}
+.warn .tag{color:var(--danger)}
+.example .tag{color:var(--gold)}
+.good .tag{color:var(--ok)}
+
+/* ---------- tables ---------- */
+.scroll{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:18px 0;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+}
+table{
+  border-collapse:collapse;
+  width:100%;
+  font-size:15.5px;
+  background:#fff;
+  min-width:0;
+}
+th,td{
+  padding:12px 14px;
+  text-align:right;
+  border-bottom:1px solid var(--line-soft);
+  vertical-align:top;
+  line-height:1.75;
+}
+th{
+  background:#eef2f5;
+  font-weight:700;
+  color:var(--ink);
+  white-space:nowrap;
+}
+tr:last-child td{border-bottom:0}
+td.num{direction:ltr;text-align:left;font-family:"Consolas","Courier New",monospace;white-space:nowrap}
+
+/* ---------- metric list ---------- */
+.metric{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px;
+  margin-bottom:14px;
+  background:#fcfdfe;
+}
+.metric .label{
+  font-size:18px;
+  font-weight:700;
+  color:var(--teal);
+  margin:0 0 8px;
+}
+.metric p:last-child{margin-bottom:0}
+
+/* ---------- flow steps ---------- */
+.flow{counter-reset:flow;list-style:none;padding:0;margin:20px 0 0}
+.flow li{
+  counter-increment:flow;
+  position:relative;
+  padding-inline-start:52px;
+  padding-bottom:22px;
+  margin:0;
+  border-inline-start:2px solid var(--line);
+  margin-inline-start:17px;
+}
+.flow li:last-child{border-inline-start-color:transparent;padding-bottom:0}
+.flow li::before{
+  content:counter(flow);
+  position:absolute;
+  inset-inline-start:-18px;
+  top:-2px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:var(--teal);
+  color:#fff;
+  font-weight:700;
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.flow strong{display:block;margin-bottom:3px;font-size:17px}
+.flow span{color:var(--ink-soft);font-size:15.5px}
+
+/* ---------- timeline ---------- */
+.months{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+.month{
+  flex:1 1 260px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:#fff;
+}
+.month .head{
+  background:#eef2f5;
+  padding:11px 16px;
+  font-weight:700;
+  font-size:16px;
+  border-bottom:1px solid var(--line);
+}
+.month .body{padding:14px 16px}
+.band{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:9px 12px;
+  border-radius:9px;
+  margin-bottom:9px;
+  font-size:15px;
+}
+.band:last-child{margin-bottom:0}
+.band .who{font-weight:700}
+.band .when{direction:ltr;font-family:"Consolas","Courier New",monospace;font-size:14px;color:var(--ink-soft)}
+.band.a{background:var(--teal-soft)}
+.band.b{background:var(--gold-soft)}
+.month.changed{border-color:var(--gold);border-width:2px}
+
+/* ---------- revision timeline ---------- */
+.revs{list-style:none;padding:0;margin:20px 0 0}
+.revs li{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding:14px 0;
+  border-bottom:1px solid var(--line-soft);
+  margin:0;
+}
+.revs li:last-child{border-bottom:0}
+.revs .day{
+  flex:0 0 96px;
+  font-weight:700;
+  color:var(--teal);
+  font-size:15.5px;
+}
+.revs .what{flex:1 1 auto;font-size:15.5px}
+.revs .what em{font-style:normal;color:var(--ink-soft);display:block;font-size:14.5px}
+
+/* ---------- example snapshot ---------- */
+.snapshot{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(168px,1fr));
+  gap:12px;
+  margin:20px 0;
+}
+.snapshot div{
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:14px;
+  background:#fff;
+}
+.snapshot .k{display:block;font-size:14px;color:var(--ink-soft);margin-bottom:5px}
+.snapshot .v{display:block;font-size:22px;font-weight:700;direction:ltr;text-align:right;color:var(--teal)}
+.snapshot .v.plain{font-size:18px;direction:rtl}
+
+/* ---------- faq ---------- */
+.faq{border-top:1px solid var(--line-soft)}
+.faq .q{
+  font-weight:700;
+  font-size:17px;
+  margin:0;
+  padding:18px 0 6px;
+  color:var(--ink);
+}
+.faq .a{color:var(--ink-soft);margin:0;padding-bottom:18px;border-bottom:1px solid var(--line-soft)}
+.faq > div:last-child .a{border-bottom:0}
+
+/* ---------- checklist ---------- */
+.check{list-style:none;padding:0;margin:18px 0 0}
+.check li{
+  padding-inline-start:34px;
+  position:relative;
+  margin-bottom:13px;
+  font-size:16px;
+}
+.check li::before{
+  content:"";
+  position:absolute;
+  inset-inline-start:0;
+  top:.55em;
+  width:17px;
+  height:17px;
+  border:2px solid var(--teal);
+  border-radius:5px;
+}
+
+footer{
+  text-align:center;
+  color:var(--ink-faint);
+  font-size:14px;
+  padding-top:26px;
+  border-top:1px solid var(--line);
+  margin-top:10px;
+}
+
+/* ---------- mobile ---------- */
+@media (max-width:560px){
+  body{font-size:16px;line-height:1.9}
+  .wrap{padding-inline:13px}
+  .hero{margin-inline:-13px;padding:32px 17px 28px}
+  .hero h1{font-size:26px}
+  .hero p{font-size:16px}
+  section{padding:20px 15px;border-radius:var(--radius)}
+  h2{font-size:21px}
+  h3{font-size:17.5px}
+  table{font-size:14.5px}
+  th,td{padding:10px 11px}
+  .revs li{flex-direction:column;gap:3px}
+  .revs .day{flex:none}
+  .snapshot{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
+  .snapshot .v{font-size:19px}
+  .flow li{padding-inline-start:44px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  body{background:#fff;font-size:11.5pt;line-height:1.7}
+  .wrap{max-width:none;padding:0}
+  .hero{
+    background:#fff;
+    color:var(--ink);
+    border-bottom:3px solid var(--teal);
+    margin-inline:0;
+    padding:0 0 14px;
+  }
+  .hero .eyebrow,.hero p,.hero .meta{color:#444}
+  .hero .meta{border-top-color:#ccc}
+  .toc{display:none}
+  section{
+    border:1px solid #ccc;
+    border-radius:8px;
+    padding:14px 16px;
+    margin-bottom:14px;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+  h2,h3,h4{break-after:avoid;page-break-after:avoid}
+  .note,.warn,.example,.good,.metric,.month,.scroll,.revs li,.flow li{
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+  .scroll{overflow:visible}
+  a{text-decoration:none;color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">دليل داخلي — قسم المالية والإدارة</p>
+    <h1>فواتير التصنيفات</h1>
+    <p>
+      شرح كامل لشاشة «فواتير التصنيفات»: ماذا تفعل، ماذا يعني كل رقم فيها،
+      لماذا توجد مراجعات متعددة للفترة الواحدة، وما الذي يستحق انتباهك قبل
+      اعتماد الفاتورة أو إرسالها.
+    </p>
+    <div class="meta">
+      هذا الدليل مكتوب لغير المختصين بالبرمجة. لا يحتاج قارئه إلى أي معرفة تقنية.
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="minute">
+    <h2>الفكرة في دقيقة</h2>
+    <ul>
+      <li>تضغط <strong>توليد الفاتورة</strong> — بلا اختيار فترة: التصدير دائمًا <strong>للشهر الحالي كاملًا</strong>، ويُثبَّت الشهر لحظة الضغط.</li>
+      <li>يجمع النظام <strong>مدفوعات المورد</strong> التي دُفعت خلال هذا الشهر (حسب تاريخ الدفع).</li>
+      <li>ينتج <strong>ملفًا مضغوطًا واحدًا</strong>، بداخله <strong>ملف Excel لكل تصنيف</strong> له صفوف في الشهر، وملف منفصل باسم <span class="mono">غير_مصنف</span> إن وُجدت صفوف لم يُعرف تصنيفها.</li>
+      <li>كل عملية توليد تُنتج <strong>مراجعة</strong> مرقّمة، والمراجعات القديمة تبقى محفوظة كما هي.</li>
+      <li><strong>القيمة المستحقة</strong> تُحسب من نسبة مبلغ المورد إلى سعر المورد الأساسي للباقة، مضروبةً بسعر البيع (التفاصيل في القسم 5).</li>
+    </ul>
+  </div>
+
+  <section class="toc">
+    <h2>محتويات الدليل</h2>
+    <ol>
+      <li><a href="#what">ما هي فواتير التصنيفات؟</a></li>
+      <li><a href="#period">الشهر الحالي كاملًا</a></li>
+      <li><a href="#generate">زر «توليد الفاتورة»</a></li>
+      <li><a href="#numbers">معنى كل رقم على الشاشة</a></li>
+      <li><a href="#due">كيف تُحسب «القيمة المستحقة»</a></li>
+      <li><a href="#excel">ملفات Excel وأعمدتها</a></li>
+      <li><a href="#changes">«التغيّرات منذ المراجعة السابقة»</a></li>
+      <li><a href="#history">المراجعات والفواتير السابقة والتنزيل</a></li>
+      <li><a href="#snapshot">مثال من الشاشة الحالية</a></li>
+      <li><a href="#worry">متى يجب أن أنتبه؟</a></li>
+      <li><a href="#flow">خطوات العمل من البداية للنهاية</a></li>
+      <li><a href="#faq">أسئلة متكررة</a></li>
+      <li><a href="#checklist">قائمة تحقق سريعة</a></li>
+    </ol>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="what">
+    <h2><span class="num">1.</span>ما هي فواتير التصنيفات؟</h2>
+    <p class="lede">من مدفوعات المورد إلى حزمة فواتير جاهزة للمراجعة.</p>
+
+    <p>
+      نحن ندفع للمورد مقابل الأجهزة، ثم نُحمِّل قيمة تلك الأجهزة على التصنيفات
+      التابعة لنا. قبل هذه الميزة كان بناء ملفات الفواتير يتم يدويًا: يفتح
+      الموظف السجل، يفرز الصفوف، ينسخها إلى Excel، ويكرر ذلك لكل تصنيف.
+    </p>
+    <p>
+      المشكلة لم تكن في الجهد فقط، بل في أن أحدًا لم يكن يستطيع الإجابة لاحقًا عن
+      سؤال بسيط: <strong>لماذا تغيّر الإجمالي عن المرة السابقة؟</strong> لأن الملف
+      القديم كان يُستبدل، ولم يبقَ منه أثر يُقارَن به.
+    </p>
+    <p>
+      هذه الشاشة تحل ذلك. تضغط زرًا واحدًا فتحصل على:
+    </p>
+    <ul>
+      <li><strong>ملف مضغوط واحد</strong> يمثل فاتورة تلك الفترة كاملة.</li>
+      <li><strong>ملف Excel لكل تصنيف</strong> له صفوف داخل الشهر.</li>
+      <li><strong>ملف <span class="mono">غير_مصنف</span></strong> يجمع الصفوف التي لم يستطع النظام ربطها بتصنيف — وهي لا تُحذف أبدًا.</li>
+      <li><strong>رقم مراجعة</strong> يمكنك ذكره عند اعتماد الفاتورة أو مشاركتها.</li>
+      <li><strong>قائمة بما تغيّر</strong> منذ المراجعة السابقة لنفس الفترة.</li>
+    </ul>
+
+    <h3>جهاز واحد لا يظهر في أي فاتورة: المسجَّل «مجاني»</h3>
+    <p>
+      إذا كانت <strong>الحالة المالية</strong> للحساب هي كلمة
+      <strong>«مجاني»</strong> بالضبط، فلا يُنشأ له صف في أي ملف فاتورة. هذا
+      قرار عمل: الجهاز لا يُحمَّل على التصنيف لأنّه ممنوح مجانًا.
+    </p>
+    <ul>
+      <li>
+        <strong>دفعة المورد تبقى كما هي في السجل المالي.</strong> المبلغ دُفع
+        فعلًا ويبقى مسجّلًا؛ الاستثناء يخصّ <em>ما يظهر في المستند</em> فقط، ولا
+        يمسّ المال.
+      </li>
+      <li>
+        <strong>لا يُحتسب ضمن <span class="mono">غير_مصنف</span>.</strong> ملف
+        غير_مصنف مخصّص للصفوف التي <em>لم نعرف</em> تصنيفها. تصنيف الجهاز المجاني
+        معروف تمامًا، وهو فقط غير مُفوتر — ووضعه هناك كان سيدفع المالية للبحث عن
+        مشكلة غير موجودة.
+      </li>
+      <li>
+        <strong>الكلمة تُطابَق حرفيًا.</strong> «مجاني» فقط. أمّا «مجانا» أو
+        «مجاني جزئي» أو «غير مجاني» فكلمات مختلفة، والأجهزة المسجّلة بها
+        <strong>تُفوتر كالمعتاد</strong>. لا يوجد تخمين للكلمات المتشابهة، لأنّ
+        التخمين هنا يعني إسقاط مبلغ عن تصنيف دون قرار.
+      </li>
+      <li>
+        <strong>الصف غير المرتبط بحساب لا يُعتبر مجانيًا.</strong> إذا لم نتمكّن
+        من ربط الدفعة بحساب أصلًا، تذهب إلى <span class="mono">غير_مصنف</span>
+        كالمعتاد — لأنّ «لا نعرف» شيء و«مجاني» شيء آخر.
+      </li>
+    </ul>
+
+    <div class="warn">
+      <span class="tag">انتبه</span>
+      إذا وُسم جهاز بـ «مجاني» <strong>بعد</strong> إصدار فاتورة الفترة، فإنّ
+      التوليد التالي لنفس الفترة يُنشئ <strong>مراجعة جديدة</strong> يظهر فيها
+      الصف ضمن <strong>«صفوف أُزيلت»</strong>. المراجعة السابقة لا تُعدَّل —
+      تبقى كما صدرت — وهذا هو الأثر الذي يشرح للمالية سبب انخفاض الإجمالي.
+    </div>
+
+    <div class="note">
+      <span class="tag">معلومة</span>
+      هذه الشاشة <strong>لا تُعدّل أي بيانات مالية ولا تغيّر سجلات المدفوعات</strong>.
+      هي تقرأ ما هو مسجّل بالفعل وتبني منه مستندًا. أي تصحيح على مبلغ أو تاريخ
+      يتم من شاشة السجل المالي، لا من هنا.
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="period">
+    <h2><span class="num">2.</span>الشهر الحالي كاملًا</h2>
+    <p class="lede">لا اختيار فترة بعد الآن: التصدير دائمًا للشهر الحالي كاملًا.</p>
+
+    <p>
+      سابقًا كان الشهر يُقسم إلى نصفين (النصف الأول والنصف الثاني). هذا التقسيم
+      <strong>أُلغي</strong>: زر «توليد الفاتورة» يُنتج الآن فاتورة
+      <strong>الشهر الحالي كاملًا</strong> — من أول يوم حتى آخر يوم في الشهر —
+      ويُثبَّت الشهر <strong>لحظة الضغط</strong> على التوقيت التجاري
+      (Europe/Istanbul)، فلا يتأثّر باختيار شهر في جدول السجل ولا بتبويب قديم
+      متروك مفتوحًا.
+    </p>
+
+    <div class="note">
+      <span class="tag">معلومة</span>
+      الفواتير القديمة التي صدرت بنظام نصفَي الشهر <strong>تبقى محفوظة وقابلة
+      للتنزيل كما هي</strong> من قسم «الفواتير السابقة» — لا يُعاد توليدها ولا
+      تتغيّر. ولحماية المال، لا يُسمح بتوليد الشهر كاملًا لشهر سبق أن صدرت له
+      فاتورة نصفَي الشهر (وبالعكس)، حتى لا تُحتسب المدفوعات مرتين.
+    </div>
+
+    <h3>ما الذي يقرر دخول الدفعة في الشهر؟</h3>
+    <p>
+      <strong>تاريخ دفع المورد الفعلي</strong> — أي اليوم الذي دفع فيه المورد —
+      وليس تاريخ إدخال الموظف للسجل على النظام.
+    </p>
+    <p>
+      هذا مقصود: لو اعتمدنا على تاريخ الإدخال، لانتقلت دفعة دُفعت في 30 سبتمبر
+      إلى فاتورة أكتوبر لمجرد أن الموظف سجّلها صباح اليوم التالي.
+    </p>
+
+    <div class="example">
+      <span class="tag">مثال</span>
+      دفعة دُفعت فعليًا في <span class="mono">2026-09-08</span> وسجّلها الموظف في
+      <span class="mono">2026-09-20</span>:<br>
+      تدخل في <strong>فاتورة سبتمبر</strong>، لأن العبرة بيوم الدفع لا بيوم الإدخال.
+    </div>
+
+    <h3>شهر الفوترة داخل Excel قد يختلف عن شهر الدفع</h3>
+    <p>
+      داخل ملف Excel يوجد عمود <strong>«شهر التفعيل او التجديد»</strong>. هذا
+      العمود يصف <strong>الاشتراك الذي تخصّه الدفعة</strong>، وليس الشهر الذي
+      دُفع فيه المال. ومن الطبيعي تمامًا أن يختلف الاثنان.
+    </p>
+
+    <div class="example">
+      <span class="tag">مثال</span>
+      فاتورة تخص شهر أبريل، لكن المورد دفعها في 9 سبتمبر:<br>
+      • تظهر ضمن <strong>حزمة فاتورة سبتمبر</strong> — لأن الدفع تم في سبتمبر.<br>
+      • ويبقى عمود «شهر التفعيل او التجديد» مشيرًا إلى <strong>أبريل</strong> — لأن هذا هو الاشتراك المعني.<br>
+      هذا ليس خطأ، بل هو التمييز الصحيح بين «متى دُفع المال» و«عن أي شهر دُفع».
+    </div>
+
+    <div class="note">
+      <span class="tag">معلومة</span>
+      قد تجد خانة «شهر التفعيل او التجديد» فارغة في بعض الصفوف. معناها أن النظام
+      لم يتمكن من تحديد الاشتراك المعني لتلك الدفعة بثقة، فترك الخانة فارغة بدل
+      أن يخمّن. الدفعة نفسها والمبلغ يظهران كالمعتاد.
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="generate">
+    <h2><span class="num">3.</span>زر «توليد الفاتورة»</h2>
+    <p class="lede">الضغط مرتين لا يُنتج فاتورتين.</p>
+
+    <p>عند الضغط، يقوم النظام بالتالي بالترتيب:</p>
+    <ol>
+      <li>يجمع مدفوعات المورد الواقعة داخل نطاق التاريخ المعروض.</li>
+      <li>يقارنها بآخر مراجعة سبق توليدها <strong>لنفس الفترة</strong>.</li>
+      <li>إذا لم يتغيّر شيء ذو صلة: <strong>يعرض المراجعة الحالية كما هي</strong>، ولا يُنشئ نسخة جديدة.</li>
+      <li>إذا تغيّر شيء: <strong>ينشئ مراجعة جديدة</strong> برقم أعلى، وتبقى السابقة محفوظة.</li>
+    </ol>
+
+    <p>الرسالة التي تظهر لك تحدد أيّ الحالتين حدثت:</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>الرسالة</th><th>معناها</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>تم إنشاء مراجعة جديدة.</td>
+            <td>وُجد تغيير، فصدرت مراجعة برقم جديد.</td>
+          </tr>
+          <tr>
+            <td>لا جديد منذ آخر مراجعة — تم عرض المراجعة الحالية دون إنشاء نسخة ثانية.</td>
+            <td>لا شيء تغيّر، فأُعيد عرض المراجعة نفسها بدل تكرارها.</td>
+          </tr>
+          <tr>
+            <td>هذه أول فاتورة لهذه الفترة، وكل الصفوف جديدة بطبيعتها.</td>
+            <td>لا توجد مراجعة سابقة تُقارَن بها، فلا معنى لقائمة تغيّرات.</td>
+          </tr>
+          <tr>
+            <td>هناك عملية توليد أخرى جارية لنفس الشهر. حاول مرة أخرى بعد قليل.</td>
+            <td>موظف آخر يولّد فاتورة الشهر نفسه في هذه اللحظة. انتظر قليلًا وأعد المحاولة — هذه ليست رسالة خطأ.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>مثال بسيط على المراجعات</h3>
+    <ul class="revs">
+      <li>
+        <span class="day">الاثنين</span>
+        <span class="what"><strong>المراجعة 1</strong><em>أول توليد لفاتورة سبتمبر.</em></span>
+      </li>
+      <li>
+        <span class="day">الثلاثاء</span>
+        <span class="what"><strong>ما زالت المراجعة 1</strong><em>ضُغط الزر مجددًا، لكن لم يتغيّر شيء — فلم تُنشأ نسخة ثانية.</em></span>
+      </li>
+      <li>
+        <span class="day">الأربعاء</span>
+        <span class="what"><strong>المراجعة 2</strong><em>أُدخلت دفعة متأخرة تخص نفس الفترة، فصدرت مراجعة جديدة تشملها، وبقيت المراجعة 1 محفوظة.</em></span>
+      </li>
+    </ul>
+
+    <div class="good">
+      <span class="tag">لماذا هذا مهم</span>
+      يمكنك الضغط على الزر بلا قلق. لن تُغرِق النظام بنسخ مكررة، ولن تُفسد فاتورة
+      سبق اعتمادها. المراجعة الجديدة لا تُنشأ إلا حين يوجد فعلًا ما يستدعيها.
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="numbers">
+    <h2><span class="num">4.</span>معنى كل رقم على الشاشة</h2>
+    <p class="lede">ستة أرقام، ولكل منها سؤال مختلف يجيب عنه.</p>
+
+    <div class="metric">
+      <p class="label">المراجعة</p>
+      <p>
+        رقم تسلسلي للفاتورة داخل الفترة الواحدة: 1، ثم 2، ثم 3… وإذا لم يسبق
+        توليد أي فاتورة لهذه الفترة تظهر عبارة <strong>«لم تُولَّد بعد»</strong>.
+      </p>
+      <p>
+        وجود المراجعات هو ما يسمح لفترة قديمة أن تستقبل تصحيحًا أو دفعة متأخرة
+        مشروعة <strong>دون أن تُمحى الفاتورة السابقة بصمت</strong>. النسخة التي
+        راجعتها الشهر الماضي تبقى موجودة كما هي.
+      </p>
+      <p><strong>عند اعتماد فاتورة أو إرسالها، اذكر رقم المراجعة دائمًا.</strong></p>
+    </div>
+
+    <div class="metric">
+      <p class="label">عدد الصفوف</p>
+      <p>
+        مجموع <strong>صفوف المدفوعات</strong> المشمولة في كل ملفات Excel المولّدة.
+      </p>
+      <p>
+        كل صف يمثل <strong>سجل دفعة</strong>، لا حسابًا فريدًا. من الوارد أن
+        يظهر الحساب الواحد في أكثر من صف إذا كانت له أكثر من دفعة داخل الفترة.
+        لذلك لا يصح قراءة هذا الرقم على أنه «عدد الأجهزة» أو «عدد الحسابات».
+      </p>
+    </div>
+
+    <div class="metric">
+      <p class="label">عدد الملفات</p>
+      <p>
+        عدد ملفات Excel داخل الملف المضغوط: <strong>ملف لكل تصنيف</strong> له صفوف
+        في هذه الفترة، <strong>زائد ملف <span class="mono">غير_مصنف</span></strong>
+        إذا وُجدت صفوف غير مصنفة.
+      </p>
+      <p>
+        التصنيف الذي لا صفوف له في هذه الفترة لا يُنتَج له ملف فارغ.
+      </p>
+    </div>
+
+    <div class="metric">
+      <p class="label">الإجمالي المستحق</p>
+      <p>
+        مجموع عمود <strong>«القيمة المستحقة»</strong> لكل الصفوف المشمولة.
+      </p>
+      <p>
+        <strong>هذا ليس ما دفعناه للمورد.</strong> هو ما تستحقه LEVANT على
+        التصنيفات وفق قاعدة التسعير المعتمدة، والمشروحة بالتفصيل في
+        <a href="#due">القسم التالي</a>. المبلغ الذي دفعه المورد رقم آخر يظهر في
+        السجل المالي، وقد يختلف عن هذا تمامًا.
+      </p>
+    </div>
+
+    <div class="metric">
+      <p class="label">صفوف غير مصنفة</p>
+      <p>
+        عدد الصفوف المالية التي لم يستطع النظام ربطها بتصنيف بشكل موثوق داخل هذه
+        الفترة — مثلًا لأن الحساب لم يُنشأ بعد لدى قسم إدخال البيانات، أو لأن
+        الربط غير مكتمل.
+      </p>
+      <p>
+        <strong>هذه الصفوف لا تُحذف ولا تُتجاهَل.</strong> تُوضع في ملف
+        <span class="mono">غير_مصنف.xlsx</span> داخل الحزمة نفسها، وتدخل ضمن
+        «عدد الصفوف» وضمن «الإجمالي المستحق».
+      </p>
+      <p>
+        القاعدة هنا مقصودة: <strong>نقص في ربط حساب يجب ألا يجعل مبلغًا ماليًا
+        يختفي من حزمة الفواتير.</strong> الأفضل أن يظهر المبلغ في ملف منفصل
+        ويُراجَع، على أن يسقط بصمت.
+      </p>
+    </div>
+
+    <div class="metric">
+      <p class="label">صفوف بلا تاريخ دفع في السجل كله</p>
+      <p>
+        <strong>انتبه: هذا الرقم يخص السجل المالي بأكمله، لا شهر الفاتورة.</strong>
+        ولهذا كُتب في العنوان «في السجل كله».
+      </p>
+      <p>
+        هذه صفوف لا يحمل أي منها تاريخ دفع مورد موثوقًا. وبما أن دخول الصف في
+        فاتورة شهرٍ ما يعتمد على تاريخ الدفع، فإن الصف بلا تاريخ
+        <strong>لا يمكن وضعه في أي شهر دون تخمين</strong> — والتخمين في المال غير
+        مقبول. لذلك يُستثنى من الفواتير ويُعرض هنا كتنبيه ظاهر.
+      </p>
+      <p>
+        <strong>إذا كان صفرًا:</strong> الوضع سليم.<br>
+        <strong>إذا كان أكبر من صفر:</strong> هذه المبالغ <strong>غير ممثَّلة في أي
+        فاتورة</strong> إلى أن يُستكمل تاريخ دفعها. على المالية مراجعتها وتصحيح
+        التاريخ من شاشة السجل المالي، وبعدها تدخل تلقائيًا في فترتها الصحيحة عند
+        التوليد التالي.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="due">
+    <h2><span class="num">5.</span>كيف تُحسب «القيمة المستحقة»</h2>
+    <p class="lede">القيمة تُحسب من نسبة ما دفعه المورد إلى سعره الأساسي، مضروبةً بسعر بيعنا.</p>
+
+    <p>لكل صف ثلاثة أرقام:</p>
+    <ul>
+      <li><strong>مبلغ المورد (A)</strong> — ما دفعه المورد فعليًا عن هذا الجهاز.</li>
+      <li><strong>سعر المورد الأساسي (B)</strong> — السعر الاعتيادي للمورد عن باقة الحساب، وقت إصدار الفاتورة. حقلٌ مستقل يُدخَل في شاشة الأسعار، وهو <strong>غير</strong> «الكلفة» الداخلية.</li>
+      <li><strong>سعر البيع (S)</strong> — سعرنا المتفق عليه للحساب.</li>
+    </ul>
+
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>الحالة</th><th>القيمة المستحقة</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>الجهاز <strong>مجاني</strong></td><td class="num">0</td></tr>
+          <tr><td>مبلغ المورد <strong>صفر</strong> (A = 0)</td><td class="num">0</td></tr>
+          <tr><td>A <strong>أقل من</strong> B</td><td class="num">(A ÷ B) × S</td></tr>
+          <tr><td>A <strong>يساوي</strong> B</td><td class="num">S</td></tr>
+          <tr><td>A <strong>أكبر من</strong> B</td><td class="num">S + 1.25 × (A − B)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>نقاط دقيقة يجب الانتباه لها:</p>
+    <ul>
+      <li>
+        <strong>الزيادة فقط هي التي تُضاعَف.</strong> عندما يدفع المورد أكثر من
+        سعره الأساسي، نضيف <strong>1.25</strong> × <em>الفرق</em> فوق سعر البيع —
+        لا على كامل المبلغ.
+      </li>
+      <li>
+        <strong>التقريب مرة واحدة فقط.</strong> تُحسب القيمة بدقة ثم تُقرَّب
+        <strong>لأقرب دولار كامل</strong> (النصف لأعلى) في النهاية — لا تقريب في
+        المنتصف.
+      </li>
+      <li>
+        <strong>صفر ليس كـ«مجاني» وليس كـ«مفقود».</strong> دفعة مورد مقدارها صفر
+        على حساب غير مجاني تُعطي 0، لكنها <strong>تتطلّب</strong> سعر مورد أساسي
+        وسعر بيع صحيحين. والحساب المجاني يُعطي 0 دائمًا.
+      </li>
+    </ul>
+
+    <div class="warn">
+      <span class="tag">انتبه — يُوقف التصدير كله</span>
+      إذا وُجد صف <strong>غير مجاني</strong> تعذّر تسعيره — لا باقة واضحة، أو لا
+      سعر مورد أساسي، أو لا سعر بيع، أو مبلغ مورد سالب، أو حساب على تركيبة بلا
+      سعر مورد ثابت — <strong>يُرفض الملف المضغوط بأكمله</strong> ولا يُصدَر أي
+      ملف، مع قائمة بالحسابات المعنية وسببها. صحّح تلك الحسابات ثم أعِد التوليد.
+      لا يُخمَّن أي سعر.
+    </div>
+
+    <h4>أمثلة (سعر المورد الأساسي B = 100، سعر البيع S = 120)</h4>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>مبلغ المورد A</th><th>القيمة المستحقة</th><th>السبب</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">80</td><td class="num">96</td><td>A &lt; B: (80 ÷ 100) × 120 = 96</td></tr>
+          <tr><td class="num">100</td><td class="num">120</td><td>A = B: القيمة هي سعر البيع</td></tr>
+          <tr><td class="num">110</td><td class="num">133</td><td>A &gt; B: 120 + 1.25 × 10 = 132.50 ← تُقرَّب إلى 133</td></tr>
+          <tr><td class="num">150</td><td class="num">183</td><td>A &gt; B: 120 + 1.25 × 50 = 182.50 ← تُقرَّب إلى 183</td></tr>
+          <tr><td class="num">0</td><td class="num">0</td><td>دفعة صفر على حساب غير مجاني</td></tr>
+          <tr><td>مجاني</td><td class="num">0</td><td>الجهاز مسجَّل «مجاني»</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <span class="tag">معلومة — تصحيح دفعة بعد الإصدار</span>
+      إذا صُحِّح مبلغ المورد بعد إصدار الفاتورة، فإنّ المراجعة التالية
+      <strong>تعيد حساب الصف المصحّح</strong> بالمبلغ الجديد، مع تثبيت سعر المورد
+      الأساسي وسعر البيع <strong>كما كانا وقت الإصدار</strong> (يتغيّر A فقط).
+      الفواتير القديمة وبقية الصفوف تبقى كما هي، ولا يُعاد تسعير صفٍّ لمجرّد
+      تغيّر أسعار الباقات لاحقًا.
+    </div>
+
+    <div class="note">
+      <span class="tag">معلومة</span>
+      <strong>الإجمالي المستحق</strong> الظاهر على الشاشة هو مجموع هذا العمود على
+      كل صفوف الشهر.
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="excel">
+    <h2><span class="num">6.</span>ملفات Excel وأعمدتها</h2>
+    <p class="lede">ملف لكل تصنيف، وسبعة أعمدة ثابتة في كل ملف.</p>
+
+    <p>
+      داخل الملف المضغوط تجد ملف Excel لكل تصنيف، يحمل اسم التصنيف. والصفوف التي
+      لم يُعرف تصنيفها تجتمع في ملف <span class="mono">غير_مصنف</span>.
+    </p>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>العمود</th><th>ما الذي يحتويه</th></tr></thead>
+        <tbody>
+          <tr><td><strong>رقم الجهاز</strong></td><td>رقم الجهاز المعتمد لدينا في LEVANT — وهو الرقم الذي تُعرف به الأجهزة في باقي الشاشات والتقارير.</td></tr>
+          <tr><td><strong>ACC</strong></td><td>رقم حساب المورد كما سُجّل وقت الدفع.</td></tr>
+          <tr><td><strong>القيمة المستحقة</strong></td><td>المبلغ المستحق على التصنيف لهذا الصف، محسوبًا بالقاعدة الموضحة في القسم السابق.</td></tr>
+          <tr><td><strong>شهر التفعيل او التجديد</strong></td><td>الشهر الذي تخصّه الدفعة، مكتوبًا بالعربية مثل «سبتمبر 2026». قد يختلف عن شهر الدفع، وقد يكون فارغًا إذا تعذّر تحديده.</td></tr>
+          <tr><td><strong>رمز الأمين</strong></td><td>رمز الحساب في برنامج «الأمين» المحاسبي، لتسهيل المطابقة.</td></tr>
+          <tr><td><strong>التصنيف</strong></td><td>اسم التصنيف الذي يتبع له الحساب.</td></tr>
+          <tr><td><strong>الجهة</strong></td><td>اسم الجهة التابعة للتصنيف.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="warn">
+      <span class="tag">انتبه — فرق مهم</span>
+      <strong>«رقم الجهاز» و«ACC» حقيقتان منفصلتان، وليستا اسمين لشيء واحد.</strong><br>
+      «رقم الجهاز» هو رقمنا نحن للجهاز. أما «ACC» فهو رقم الحساب لدى المورد، وهو
+      <strong>قابل للتغيّر</strong>: عند نقل الجهاز يصدر المورد رقم حساب جديدًا
+      للجهاز نفسه. ولذلك يُحفظ في الفاتورة رقم الحساب <strong>كما كان وقت
+      الدفع</strong> — حتى تبقى فاتورة سبتمبر معبّرة عن سبتمبر مهما تغيّر الحساب
+      لاحقًا.
+    </div>
+
+    <div class="note">
+      <span class="tag">معلومة</span>
+      المبالغ في الملف مكتوبة بصيغة نصية مطابقة تمامًا لما هو مسجّل، لا تعيد
+      برامج الجداول تنسيقها أو تقريبها. إذا احتجت إلى جمعها داخل Excel فقد تحتاج
+      إلى تحويل العمود إلى أرقام يدويًا. هذا اختيار مقصود: الأولوية أن يرى
+      المحاسب <strong>الرقم كما سُجّل بالضبط</strong>.
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="split">
+    <h2><span class="num">7.</span>الفواتير السابقة والتنزيل</h2>
+    <p class="lede">كل فاتورة صدرت تبقى قابلة للتنزيل كما هي — بلا إعادة توليد.</p>
+
+    <p>
+      أسفل شاشة التوليد يوجد قسم <strong>«الفواتير السابقة»</strong>: تكتب فيه
+      الشهر وتختار نوع الفترة، فيعرض لك ما إذا كانت هناك فاتورة صادرة لتلك
+      الفترة، ويتيح <strong>تنزيلها</strong>. هذا القسم للقراءة فقط — لا يولّد
+      شيئًا ولا يغيّر فاتورة قائمة.
+    </p>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>العنصر</th><th>معناه</th></tr></thead>
+        <tbody>
+          <tr><td><strong>الشهر</strong></td><td>الشهر الذي تبحث عن فاتورته (YYYY-MM).</td></tr>
+          <tr><td><strong>الفترة</strong></td><td>«الشهر الحالي كاملًا» للفواتير الجديدة، أو «النصف الأول / الثاني» للفواتير القديمة التي صدرت بالنظام السابق.</td></tr>
+          <tr><td><strong>بحث</strong></td><td>يعرض المراجعة والإجمالي وزر التنزيل إن وُجدت فاتورة.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <span class="tag">معلومة</span>
+      نظام نصفَي الشهر <strong>أُلغي للفواتير الجديدة</strong>، لكن الفواتير التي
+      صدرت به سابقًا محفوظة بالكامل وتُنزَّل من هنا كما هي. ولا يُسمح بتوليد
+      الشهر كاملًا لشهر صدرت له فاتورة نصفَي الشهر، ولا العكس — حمايةً من احتساب
+      المدفوعات مرتين.
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="changes">
+    <h2><span class="num">8.</span>«التغيّرات منذ المراجعة السابقة»</h2>
+    <p class="lede">أربع فئات، وكل واحدة تجيب عن سؤال مختلف.</p>
+
+    <p>
+      عند توليد مراجعة جديدة، يعرض النظام ما اختلف عن المراجعة السابقة لنفس
+      الفترة. وإذا كانت هذه أول فاتورة للفترة فلا تظهر القائمة، لأن كل الصفوف
+      جديدة بطبيعتها ولا يوجد ما يُقارَن به.
+    </p>
+
+    <h3>مدفوعات جديدة</h3>
+    <p>صفوف لم تكن موجودة في المراجعة السابقة وأصبحت ضمن الفاتورة الآن.</p>
+    <div class="example">
+      <span class="tag">مثال</span>
+      وُلّدت المراجعة 1 لفاتورة 1–15 سبتمبر. بعدها بيومين أُدخلت دفعة تخص 8 سبتمبر
+      كانت قد تأخرت. تظهر هذه الدفعة في المراجعة 2 ضمن «مدفوعات جديدة».
+    </div>
+
+    <h3>صفوف أُزيلت</h3>
+    <p>
+      صفوف كانت ضمن المراجعة السابقة ولم تعد ضمن الفاتورة الصحيحة الآن — مثلًا
+      لأن سجلًا ماليًا حُذف أو صُحّح وفق قواعد النظام فخرج من الصفوف المعتمدة.
+    </p>
+    <p>
+      المهم أن النظام <strong>يصرّح بهذا الاختفاء بدل إخفائه</strong>. الصف الذي
+      يغادر الفاتورة يجب أن يراه أحد، لا أن يتبخر بين مراجعتين.
+    </p>
+
+    <h3>تغيّر مالي</h3>
+    <p>الصف نفسه بقي، لكن <strong>حقائقه المالية</strong> تغيّرت. ويشمل ذلك:</p>
+    <ul>
+      <li>مبلغ المورد.</li>
+      <li>الشهر الذي تخصّه الدفعة.</li>
+      <li>تاريخ دفع المورد.</li>
+    </ul>
+    <div class="example">
+      <span class="tag">مثال</span>
+      صُحّح مبلغ دفعة من 95 إلى 110 دولارًا بعد صدور المراجعة 1. تظهر في المراجعة 2
+      تحت «تغيّر مالي».
+    </div>
+
+    <h3>تغيّر في بيانات الحساب</h3>
+    <p>
+      الدفعة نفسها لم تتغيّر، لكن <strong>بيانات الحساب المستخدمة لبناء صف
+      الفاتورة</strong> تغيّرت. ويشمل ذلك:
+    </p>
+    <ul>
+      <li>التصنيف، أو تغيّر اسم التصنيف.</li>
+      <li>الجهة، أو تغيّر اسم الجهة.</li>
+      <li>رمز الأمين.</li>
+      <li>رقم الجهاز المعتمد لدينا.</li>
+      <li>رقم حساب المورد (ACC) المحفوظ مع الدفعة.</li>
+      <li>سعر البيع المسجّل للحساب، وسعر المورد الأساسي للباقة — وكلاهما يؤثر مباشرة على القيمة المستحقة.</li>
+    </ul>
+    <div class="example">
+      <span class="tag">مثال</span>
+      نُقل حساب من تصنيف «الشمال» إلى تصنيف «الجنوب» بعد صدور المراجعة 1. المبلغ
+      لم يتغيّر، لكن الصف سينتقل إلى ملف Excel مختلف. يظهر في المراجعة 2 تحت
+      «تغيّر في بيانات الحساب».
+    </div>
+
+    <h3>الفرق بين النوعين في جملة واحدة</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>الفئة</th><th>ما الذي تغيّر فعلًا</th><th>من يراجعها عادة</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>تغيّر مالي</strong></td>
+            <td>السجل المالي نفسه: المبلغ أو تاريخ الدفع أو الشهر المعني.</td>
+            <td>المالية — لأنه يغيّر الأرقام.</td>
+          </tr>
+          <tr>
+            <td><strong>تغيّر في بيانات الحساب</strong></td>
+            <td>بيانات الحساب المرتبط: التصنيف، الجهة، الأسماء، الرموز، السعر.</td>
+            <td>من يدير بيانات الحسابات — لأنه قد ينقل الصف إلى ملف آخر.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <span class="tag">معلومة</span>
+      الصف الواحد قد يظهر في الفئتين معًا إذا تغيّر فيه الجانبان. وعدد التغيّرات
+      الإجمالي يُحسب <strong>بعدد الصفوف المتأثرة</strong>، لا بعدد الحقول، حتى لا
+      يبدو حجم التغيير أكبر مما هو عليه.
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="history">
+    <h2><span class="num">9.</span>المراجعات والتنزيل</h2>
+    <p class="lede">المراجعة القديمة تُنزَّل كما وُلّدت، لا كما تبدو البيانات اليوم.</p>
+
+    <p>
+      عند إنشاء أي مراجعة، يُحفظ ملفها المضغوط <strong>كما هو</strong> ويُربط بها.
+    </p>
+
+    <div class="good">
+      <span class="tag">ضمان مهم</span>
+      عند تنزيل مراجعة قديمة، تحصل على <strong>نفس الملف الذي أُنشئ وقتها</strong>،
+      وليس ملفًا جديدًا يُبنى من بيانات اليوم. لو تغيّر اسم تصنيف أو انتقل حساب
+      بعد ذلك، <strong>لن يتغيّر شيء داخل المراجعة القديمة</strong>.
+    </div>
+
+    <p>
+      وهذا ما يجعل الإجابة عن سؤال «ما الذي اعتمدناه وأرسلناه في ذلك الوقت؟»
+      ممكنة دائمًا، مهما تغيّرت البيانات لاحقًا.
+    </p>
+
+    <h3>زر «تنزيل الملف المضغوط»</h3>
+    <p>
+      ينزّل حزمة المراجعة المعروضة. يحمل الملف اسمًا يوضّح الشهر ورقم المراجعة،
+      مثل: <span class="mono">invoices-2026-09-m-rev1.zip</span> — أي سبتمبر
+      2026، الشهر كاملًا، المراجعة 1.
+    </p>
+
+    <h4>ماذا يوجد داخل الحزمة؟</h4>
+    <ul>
+      <li>ملف Excel لكل تصنيف له صفوف في هذه الفترة، باسم التصنيف.</li>
+      <li>ملف <span class="mono">غير_مصنف.xlsx</span> إذا وُجدت صفوف غير مصنفة.</li>
+    </ul>
+    <p>
+      وإذا لم تكن هناك أي مدفوعات في الفترة، فستحصل على <strong>حزمة سليمة
+      فارغة</strong> — وهذه إجابة صحيحة تعني «لا مدفوعات في هذه الفترة»، وليست
+      عطلًا.
+    </p>
+
+    <div class="warn">
+      <span class="tag">انتبه</span>
+      إذا ظهرت رسالة <strong>«المراجعة موجودة لكن ملفها غير متاح على الخادم»</strong>،
+      فهذا يعني أن سجل المراجعة سليم لكن ملفها المحفوظ لم يعد موجودًا. أبلغ الدعم
+      التقني، ولا تحاول حل الأمر بتوليد مراجعة جديدة — لأن الجديدة ستُبنى من
+      بيانات اليوم ولن تكون نسخة مما اعتُمد سابقًا.
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="snapshot">
+    <h2><span class="num">10.</span>مثال من الشاشة الحالية</h2>
+
+    <div class="warn">
+      <span class="tag">تنبيه مهم</span>
+      الأرقام التالية <strong>مجرد لقطة توضيحية</strong> من الشاشة في لحظة معيّنة،
+      وليست قيمًا ثابتة في النظام. ستختلف كليًا حسب الفترة والبيانات. المقصود هنا
+      تعليم <strong>طريقة القراءة</strong>، لا حفظ الأرقام.
+    </div>
+
+    <div class="snapshot">
+      <div><span class="k">الفترة</span><span class="v plain">الشهر الحالي كاملًا</span></div>
+      <div><span class="k">النطاق</span><span class="v" style="font-size:15px">2026-09-01 → 2026-09-30</span></div>
+      <div><span class="k">المراجعة</span><span class="v">1</span></div>
+      <div><span class="k">عدد الصفوف</span><span class="v">1319</span></div>
+      <div><span class="k">عدد الملفات</span><span class="v">39</span></div>
+      <div><span class="k">الإجمالي المستحق</span><span class="v">161655.00</span></div>
+      <div><span class="k">صفوف غير مصنفة</span><span class="v">26</span></div>
+      <div><span class="k">صفوف بلا تاريخ دفع في السجل كله</span><span class="v">0</span></div>
+      <div><span class="k">التغيّرات منذ آخر مراجعة</span><span class="v">0</span></div>
+    </div>
+
+    <h3>قراءة هذه اللقطة بلغة مفهومة</h3>
+    <p>
+      فاتورة <strong>سبتمبر 2026</strong> (من 1 إلى 30 سبتمبر) هي حاليًا عند
+      <strong>المراجعة 1</strong>، أي أنها وُلّدت مرة واحدة ولم تحتج إلى نسخة
+      ثانية بعد.
+    </p>
+    <p>
+      تحتوي على <strong>1319 صف دفعة</strong>، موزّعة على <strong>39 ملف
+      Excel</strong> داخل الحزمة. مجموع ما تستحقه LEVANT على التصنيفات في هذا
+      الشهر هو <strong>161,655.00</strong>.
+    </p>
+    <p>
+      من بين تلك الصفوف <strong>26 صفًا غير مصنّف</strong> — أي أنها مبالغ حقيقية
+      موجودة في الحزمة داخل ملف <span class="mono">غير_مصنف</span>، ومحسوبة ضمن
+      الإجمالي، لكنها بحاجة إلى مراجعة لربطها بتصنيفاتها الصحيحة.
+    </p>
+    <p>
+      <strong>صفوف بلا تاريخ دفع = 0</strong> وهي علامة صحية: لا يوجد في السجل كله
+      مبلغ معلّق خارج الفواتير بسبب تاريخ ناقص.
+    </p>
+    <p>
+      الشهر الحالي يعمل بيوم تقسيم <strong>15</strong>، وأي تعديل تجريه على هذا
+      اليوم <strong>سيبدأ من 10-2026</strong> ولن يمسّ سبتمبر.
+    </p>
+    <p>
+      وأخيرًا، <strong>كل فئات التغيّر تساوي صفرًا</strong> — وهذا متوقع تمامًا، لأن
+      هذه أول مراجعة للفترة ولا توجد مراجعة سابقة تُقارَن بها.
+    </p>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="worry">
+    <h2><span class="num">11.</span>متى يجب أن أنتبه؟</h2>
+    <p class="lede">ليس كل تنبيه خطأ — لكن كل تنبيه يستحق نظرة.</p>
+
+    <div class="scroll">
+      <table>
+        <thead><tr><th>ما تراه</th><th>ماذا يعني غالبًا</th><th>ما الذي تفعله</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>صفوف غير مصنفة أكبر من صفر</strong></td>
+            <td>مبالغ حقيقية لم تُربط بتصنيف. ليست مفقودة، لكنها لا تصل إلى ملف التصنيف الصحيح.</td>
+            <td>افتح ملف <span class="mono">غير_مصنف</span>، وراجع الحسابات مع قسم إدخال البيانات لاستكمال ربطها.</td>
+          </tr>
+          <tr>
+            <td><strong>صفوف بلا تاريخ دفع أكبر من صفر</strong></td>
+            <td>مبالغ غير ممثَّلة في أي فاتورة إطلاقًا لأنها بلا تاريخ دفع.</td>
+            <td>الأولوية القصوى. صحّح تواريخ الدفع من شاشة السجل المالي، ثم أعد التوليد.</td>
+          </tr>
+          <tr>
+            <td><strong>ظهور مراجعة جديدة غير متوقعة</strong></td>
+            <td>شيء ذو صلة تغيّر منذ آخر مرة — وغالبًا يكون مشروعًا تمامًا، كدفعة متأخرة أُدخلت.</td>
+            <td>راجع قائمة «التغيّرات منذ المراجعة السابقة» لتعرف السبب بالضبط. لا تفترض وجود خطأ.</td>
+          </tr>
+          <tr>
+            <td><strong>تغيّر الإجمالي المستحق بين مراجعتين</strong></td>
+            <td>أُضيفت صفوف أو أُزيلت، أو تغيّر مبلغ، أو تغيّر سعر حساب فتغيّرت قيمته المستحقة.</td>
+            <td>قارن الفئات الأربع. الإجمالي لا يتحرك من تلقاء نفسه، وسبب الحركة مذكور دائمًا.</td>
+          </tr>
+          <tr>
+            <td><strong>ظهور «صفوف أُزيلت»</strong></td>
+            <td>صف كان في الفاتورة السابقة خرج منها.</td>
+            <td>تحقق من أن حذف السجل أو تصحيحه كان مقصودًا ومعتمدًا.</td>
+          </tr>
+          <tr>
+            <td><strong>عدد كبير من «تغيّر في بيانات الحساب»</strong></td>
+            <td>عملية تعديل واسعة على بيانات الحسابات (نقل تصنيفات أو إعادة تسمية).</td>
+            <td>تأكد أن التعديل مقصود، لأنه ينقل صفوفًا بين ملفات التصنيفات.</td>
+          </tr>
+          <tr>
+            <td><strong>رسالة «هناك عملية توليد أخرى جارية»</strong></td>
+            <td>زميل يولّد فاتورة الشهر نفسه الآن. هذه حماية من التعارض.</td>
+            <td>انتظر قليلًا وأعد المحاولة. لا شيء تعطّل.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <span class="tag">معلومة</span>
+      وجود مراجعة جديدة <strong>ليس مؤشر خطأ بحد ذاته</strong>. النظام مصمم
+      ليستوعب الدفعات المتأخرة والتصحيحات المشروعة. الشيء الوحيد الذي لا يجوز
+      السكوت عنه هو تغيّر لا تعرف سببه — والقائمة موجودة تحديدًا لتخبرك بالسبب.
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="flow">
+    <h2><span class="num">12.</span>خطوات العمل من البداية للنهاية</h2>
+
+    <ol class="flow">
+      <li><strong>تأكد أن الشهر المعروض هو الشهر الحالي</strong><span>التصدير دائمًا للشهر الحالي كاملًا — لا اختيار فترة.</span></li>
+      <li><strong>اضغط «توليد الفاتورة»</strong><span>وانتظر ظهور النتيجة.</span></li>
+      <li><strong>راجع الأرقام والتنبيهات</strong><span>وخصوصًا «صفوف غير مصنفة» و«صفوف بلا تاريخ دفع».</span></li>
+      <li><strong>راجع «التغيّرات منذ المراجعة السابقة»</strong><span>إن لم تكن هذه أول مراجعة للفترة.</span></li>
+      <li><strong>نزّل الملف المضغوط</strong><span>من زر «تنزيل الملف المضغوط».</span></li>
+      <li><strong>افتح ملفات التصنيفات</strong><span>وتحقق منها قبل الإرسال.</span></li>
+      <li><strong>راجع ملف غير_مصنف إن وُجد</strong><span>ولا تتجاهله — بداخله مبالغ حقيقية.</span></li>
+      <li><strong>سجّل رقم المراجعة</strong><span>واذكره عند اعتماد الفاتورة أو مشاركتها، فهو ما يحدد النسخة بدقة.</span></li>
+    </ol>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="faq">
+    <h2><span class="num">13.</span>أسئلة متكررة</h2>
+
+    <div class="faq">
+      <div>
+        <p class="q">لماذا توجد أكثر من مراجعة لنفس الفترة؟</p>
+        <p class="a">لأن فترة قديمة قد تستقبل دفعة متأخرة أو تصحيحًا مشروعًا. بدل استبدال الفاتورة القديمة وفقدان أثرها، تصدر مراجعة جديدة وتبقى السابقة محفوظة للمقارنة والمراجعة.</p>
+      </div>
+      <div>
+        <p class="q">ماذا يحدث إذا ضغطت «توليد الفاتورة» مرتين؟</p>
+        <p class="a">لا شيء ضار. إذا لم يتغيّر شيء، يعرض النظام المراجعة الحالية نفسها ويخبرك بذلك، ولا يُنشئ نسخة مكررة.</p>
+      </div>
+      <div>
+        <p class="q">لماذا يوجد ملف «غير مصنف»؟</p>
+        <p class="a">لأن بعض الصفوف المالية لم تُربط بتصنيف بشكل موثوق. القاعدة أن المبلغ لا يختفي بسبب نقص في الربط، فيُوضع في ملف منفصل ليُراجَع، ويبقى محسوبًا ضمن الإجمالي.</p>
+      </div>
+      <div>
+        <p class="q">هل أختار الفترة قبل التوليد؟</p>
+        <p class="a">لا. التصدير دائمًا للشهر الحالي كاملًا، ويُثبَّت الشهر لحظة الضغط على الزر. نظام نصفَي الشهر أُلغي للفواتير الجديدة، والفواتير القديمة التي صدرت به تبقى قابلة للتنزيل من قسم «الفواتير السابقة».</p>
+      </div>
+      <div>
+        <p class="q">ما الفرق بين «تاريخ دفع المورد» و«شهر التفعيل او التجديد»؟</p>
+        <p class="a">تاريخ دفع المورد هو متى خرج المال فعليًا، وهو ما يحدد دخول الصف في فاتورة شهرٍ ما. أما «شهر التفعيل او التجديد» فيصف الاشتراك الذي دُفع عنه. فاتورة أبريل مدفوعة في سبتمبر تدخل في حزمة سبتمبر بينما يبقى الشهر المذكور أبريل.</p>
+      </div>
+      <div>
+        <p class="q">هل تنزيل مراجعة قديمة يعيد بناء الملف من بيانات اليوم؟</p>
+        <p class="a">لا. تحصل على نفس الملف الذي أُنشئ وقتها بالضبط. تغيّر أسماء التصنيفات أو انتقال الحسابات بعد ذلك لا يؤثر على محتوى المراجعة القديمة.</p>
+      </div>
+      <div>
+        <p class="q">لماذا قد يتغيّر الإجمالي بين مراجعتين؟</p>
+        <p class="a">لأن صفوفًا أُضيفت أو أُزيلت، أو تغيّر مبلغ دفعة، أو تغيّر سعر حساب فتغيّرت قيمته المستحقة. ومن أسباب الإزالة أن يُوسم جهاز بـ«مجاني» بعد المراجعة السابقة، فيخرج من الفاتورة مع بقاء دفعته في السجل المالي. السبب يظهر دائمًا في قائمة التغيّرات.</p>
+      </div>
+      <div>
+        <p class="q">هل «عدد الصفوف» يعني عدد الحسابات؟</p>
+        <p class="a">لا. هو عدد سجلات الدفع المشمولة. الحساب الواحد قد يظهر في أكثر من صف إذا كانت له أكثر من دفعة داخل الفترة.</p>
+      </div>
+      <div>
+        <p class="q">ماذا أفعل إذا ظهرت «صفوف بلا تاريخ دفع»؟</p>
+        <p class="a">راجعها فورًا. هذه مبالغ لا تظهر في أي فاتورة لأن النظام لا يعرف في أي شهر يضعها. بعد استكمال تاريخ الدفع من شاشة السجل المالي، تدخل تلقائيًا في شهرها الصحيح عند التوليد التالي.</p>
+      </div>
+      <div>
+        <p class="q">هل تعدّل هذه الشاشة أي بيانات مالية؟</p>
+        <p class="a">لا. هي تقرأ السجلات وتبني منها مستندًا فقط. كل تصحيح للمبالغ أو التواريخ يتم من شاشة السجل المالي.</p>
+      </div>
+      <div>
+        <p class="q">كيف أنزّل فاتورة نصف شهر قديمة؟</p>
+        <p class="a">من قسم «الفواتير السابقة» أسفل الشاشة: اكتب الشهر واختر «النصف الأول» أو «النصف الثاني»، ثم اضغط بحث لتنزيلها كما صدرت. لا يُعاد توليدها ولا تتغيّر.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <section id="checklist">
+    <h2><span class="num">14.</span>قائمة تحقق سريعة</h2>
+    <p class="lede">قبل اعتماد أي فاتورة أو إرسالها.</p>
+
+    <ul class="check">
+      <li>نطاق التاريخ المعروض هو الفترة المقصودة فعلًا.</li>
+      <li>رقم المراجعة مسجّل عندي وسأذكره عند الاعتماد.</li>
+      <li>راجعت «صفوف غير مصنفة»، وفتحت ملف <span class="mono">غير_مصنف</span> إن وُجد.</li>
+      <li>«صفوف بلا تاريخ دفع في السجل كله» يساوي صفرًا، أو لديّ خطة لمعالجتها.</li>
+      <li>راجعت قائمة التغيّرات وأعرف سبب كل فئة ظهرت فيها أرقام.</li>
+      <li>الإجمالي المستحق منطقي مقارنة بالفترة السابقة، وإن اختلف فأنا أعرف السبب.</li>
+      <li>نزّلت الملف المضغوط وفتحت عيّنة من ملفات التصنيفات للتأكد.</li>
+    </ul>
+  </section>
+
+  <footer>
+    دليل داخلي — فواتير التصنيفات · أُعدّ لقسم المالية والإدارة في LEVANT
+  </footer>
+
+</div>
+</body>
+</html>

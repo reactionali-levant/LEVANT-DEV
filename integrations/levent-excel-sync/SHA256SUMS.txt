@@ -1,0 +1,31 @@
+# LEVENT Excel pack - file manifest
+#
+# Verify before installing into a workbook full of real accounts:
+#
+#   Get-FileHash modules\LeventReport.bas -Algorithm SHA256
+#
+# or, for all of them at once, from this folder:
+#
+#   Get-ChildItem -Recurse modules -File | ForEach-Object {
+#     '{0}  {1}' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(),
+#                    ($_.FullName -replace [regex]::Escape((Get-Location).Path + ''), '' -replace '\','/')
+#   }
+#
+# LeventReportForm.frm and .frx are one component in two files: the .frm is
+# the code and the designer header, the .frx is the controls. Neither is
+# installable without the other, which is why both are listed.
+
+
+
+2bad6717144a2e40da9af5b3ebea2b53afafedf1b68f650b99ad9c0b76a3d89a  modules/LeventAccountMapper.bas
+bdd42141b6c404fae20c3d45fd46e5917dda3da46ef388d5186b8834f72904cb  modules/LeventApiClient.bas
+f0010c9dee9a19f171477073c9635401c1a471c381d0030b2fe3649d80420c2e  modules/LeventCredentialStore.bas
+75b00f738067a653d08838a82e63d9f136b31c17ab489b98c0a44dab5596c5e8  modules/LeventFinancial.bas
+c5736dee6c5527389fdb941749f697719b85c127bf70c9862967792fbed46aee  modules/LeventJson.bas
+db2ef354a08856bb5de335116ee5d5cb19e0918ebe6a47f9673ac508db182332  modules/LeventReferenceData.bas
+f417ce8585e6dd4f4bc2a995cb4bef2e15699b376d8efb7baf210ed1503724a9  modules/LeventReport.bas
+0f81d15754df826c49114df3c45b0cbbadbca2f353a5a13a35ddbf63c710ca70  modules/LeventSync.bas
+bfd0dffd90a5a26e814b043757d78ab9daf942b41f695e20622ec85be6733078  modules/LeventText.bas
+04a9e5f3b1180aa66bcf9ed7dff7f75e8aa5ed86016feff9bb8e9ec2ba1f74dc  modules/forms/LeventCredentialSetupForm.vba.txt
+5fd685bf47992f3d50f9c17ba8cd844e42683a12ce205563ea8c96c80894bdb6  modules/forms/LeventReportForm.frm
+711d88286409a9fd370cc313bd0b9da0064ff4225f5723ec0105d35fe742dae9  modules/forms/LeventReportForm.frx

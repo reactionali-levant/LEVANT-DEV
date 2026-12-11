@@ -1,0 +1,38 @@
+Return-Path: <bounces@starlink.com>
+From: Starlink <no-reply@starlink.com>
+To: m600@example.test
+Subject: Your September statement is ready
+Date: Fri, 19 Sep 2026 08:00:02 +0000
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="OUTER-r1"
+
+--OUTER-r1
+Content-Type: multipart/alternative; boundary="INNER-r2"
+
+--INNER-r2
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Your September statement is ready to view.
+The balance of 95.00 EUR will be collected on the 19th.
+
+--INNER-r2
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<img src=3D"cid:logo" alt=3D"Starlink" width=3D"120">
+<p>Your September statement is ready to view.</p>
+</body></html>
+
+--INNER-r2--
+
+--OUTER-r1
+Content-Type: image/png; name="logo.png"
+Content-Transfer-Encoding: base64
+Content-ID: <logo>
+Content-Disposition: inline; filename="logo.png"
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==
+
+--OUTER-r1--

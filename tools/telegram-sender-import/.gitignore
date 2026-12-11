@@ -1,0 +1,15 @@
+# A Telegram session file IS a live login to the account that created it.
+# Anyone holding it can read that account's messages. Never commit one.
+.session
+.session*
+*.session
+*.session-journal
+
+# Real credentials, and the resolution cache, which holds real people's names.
+.env
+.cache.json
+resolved.csv
+
+# Python build artefacts.
+__pycache__/
+*.pyc

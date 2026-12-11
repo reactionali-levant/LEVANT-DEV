@@ -1,0 +1,18 @@
+From: Starlink <no-reply@starlink.com>
+Subject: Your requested export
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="MIX-t1"
+
+--MIX-t1
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><p>The export you asked for is attached.</p></body></html>
+
+--MIX-t1
+Content-Type: text/plain; charset="UTF-8"; name="export.csv"
+Content-Disposition: attachment; filename="export.csv"
+
+account,serial,status
+M600,4PBA068083778CT,active
+
+--MIX-t1--

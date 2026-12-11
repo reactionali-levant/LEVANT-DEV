@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "تقرير العمليات",
+  "version": "1.8.3",
+  "description": "أداة داخلية تجمع بين أزرار الإعداد السريع وتقرير مختصر، مع زر واحد ينفّذ كل العمليات ويرسل التقرير.",
+  "permissions": ["clipboardWrite", "activeTab"],
+  "host_permissions": [
+    "https://starlink.com/*",
+    "https://www.starlink.com/*",
+    "https://api.telegram.org/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://starlink.com/*",
+        "https://www.starlink.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": [
+        "https://starlink.com/*",
+        "https://www.starlink.com/*"
+      ]
+    }
+  ]
+}

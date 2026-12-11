@@ -1,0 +1,46 @@
+{
+  "snapshot_version": 1,
+  "client_operation_id": "11111111-2222-4333-8444-555555555555",
+  "extension_version": "0.7.0",
+  "observed_at": "2026-09-20T09:00:00Z",
+  "account": {
+    "provider_account_reference": "ACC-DF-15668511-24635-49",
+    "account_name": "CUSTOMER NAME",
+    "account_name_source": "provider_account"
+  },
+  "alias_evidence": [
+    {
+      "source": "auth_user",
+      "email": "ahmadsyria1300@shamstar.site"
+    }
+  ],
+  "service_line": {
+    "service_line_id": "SL-623000-80",
+    "account_reference_id": "ACC-DF-15668511-24635-49",
+    "terminal_status": "selected",
+    "terminal": {
+      "dish_serial_number": "4PBA068083778CT",
+      "kit_number": "KIT406770602WWC",
+      "user_terminal_id": "2130880c-80616403-d992e656"
+    },
+    "subscription": {
+      "product_id": "cy-consumer-subscription-mini-mobile-regional-increased-0526",
+      "product_description": "Roam - Unlimited",
+      "active": true,
+      "is_suspended": false,
+      "is_paused": false
+    }
+  },
+  "billing": {
+    "account_reference": "ACC-DF-15668511-24635-49",
+    "billing_day_of_month": 13,
+    "previous_due_date": "2026-09-13",
+    "next_due_date": "2026-10-13"
+  },
+  "billing_contacts": {
+    "mailboxes": [
+      "bg-13@shamstar.site"
+    ]
+  },
+  "read_errors": []
+}

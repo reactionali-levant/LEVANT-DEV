@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+>
+    <!--
+        The concurrency suite, and the only one that runs against a real engine.
+
+        The default suite is SQLite in memory, which is right for it: fast, and
+        isolated per process. It also cannot host this suite at all. These tests
+        spawn real PHP subprocesses that must see the same rows the test wrote,
+        and an in-memory database is private to the process that opened it.
+
+        More importantly, the defects here only exist on MySQL. Row locks,
+        `SELECT ... FOR UPDATE` under contention, and what two transactions
+        actually see of each other are engine behaviour — SQLite's single-writer
+        model makes a lost update almost impossible to reproduce and therefore
+        impossible to guard against. Production is MySQL.
+
+        Credentials deliberately absent: DB_HOST, DB_USERNAME and DB_PASSWORD
+        come from `.env`, which is not committed. Only the database name is
+        pinned, so a mistyped command cannot point this at a real database —
+        every test truncates.
+
+        Run: composer test:mysql   (see composer.json for the one-line setup)
+    -->
+    <testsuites>
+        <testsuite name="MySqlConcurrency">
+            <directory>tests/Feature/Concurrency</directory>
+        </testsuite>
+        <!--
+            Engine-behaviour tests that are not about concurrency.
+
+            The first of them exists because `LIKE ... ESCAPE ''` is valid
+            SQLite and a syntax error in MySQL, so the default suite proved the
+            ACC search worked while production could not run it at all. A
+            statement that only one engine will prepare cannot be covered by a
+            test that never meets the other engine.
+        -->
+        <testsuite name="MySqlEngine">
+            <directory>tests/Feature/MySql</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="mysql"/>
+        <env name="DB_DATABASE" value="starlink_helper_concurrency"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="TELEGRAM_BOT_TOKEN" value="test-token"/>
+        <env name="TELEGRAM_WEBHOOK_SECRET" value="test-webhook-secret"/>
+        <env name="IMAP_HOST" value="imap.test"/>
+        <env name="IMAP_FIXED_PASSWORD" value="test-pass"/>
+        <env name="ACCOUNT_DEFAULT_DOMAIN" value="example.test"/>
+        <env name="ACCOUNT_ALIAS_PATTERNS" value="^m(\d+)$=foo{1}@{domain}|^a(\d+)$=bar{1}@{domain}"/>
+        <env name="ACCOUNT_DEFAULT_TEMPLATE" value="{0}@{domain}"/>
+    </php>
+</phpunit>

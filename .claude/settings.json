@@ -1,0 +1,36 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'FILE=\"$CLAUDE_FILE_PATH\"; if [[ \"$FILE\" == *.ts ]] || [[ \"$FILE\" == *.tsx ]] || [[ \"$FILE\" == *.js ]] || [[ \"$FILE\" == *.jsx ]]; then grep -n \"console\\.log\\|console\\.warn\\|console\\.error\\|debugger;\" \"$FILE\" 2>/dev/null && echo \"WARNING: console.* / debugger detected in $FILE — remove before committing\" || true; fi'",
+            "description": "Warn on console.* / debugger in TS/JS files"
+          },
+          {
+            "type": "command",
+            "command": "bash -c 'FILE=\"$CLAUDE_FILE_PATH\"; if [[ \"$FILE\" == *.php ]]; then grep -n \"dd(\\|dump(\\|var_dump(\" \"$FILE\" 2>/dev/null && echo \"WARNING: dd()/dump()/var_dump() detected in $FILE — remove before committing\" || true; fi'",
+            "description": "Warn on dd/dump/var_dump in PHP files"
+          },
+          {
+            "type": "command",
+            "command": "bash -c 'FILE=\"$CLAUDE_FILE_PATH\"; case \"$(basename \"$FILE\")\" in .env|.env.*) echo \"BLOCKED: .env files must never be read or written via Claude. Edit them manually outside the agent.\" && exit 1 ;; esac; true'",
+            "description": "Hard-block writes to .env files"
+          },
+          {
+            "type": "command",
+            "command": "bash -c 'FILE=\"$CLAUDE_FILE_PATH\"; if grep -nE \"(AKIA[0-9A-Z]{16}|sk_live_|sk_test_|-----BEGIN (RSA|OPENSSH|EC|PRIVATE) KEY-----)\" \"$FILE\" 2>/dev/null; then echo \"BLOCKED: possible secret pattern detected in $FILE — investigate before committing\" && exit 1; fi; true'",
+            "description": "Block obvious secret patterns (AWS, Stripe, PEM headers)"
+          },
+          {
+            "type": "command",
+            "command": "bash -c 'FILE=\"$CLAUDE_FILE_PATH\"; case \"$FILE\" in *st-helper.pem|*\\.pem) echo \"BLOCKED: writes to *.pem (Chrome extension signing keys) are refused. Backup keys live outside the repo.\" && exit 1 ;; esac; true'",
+            "description": "Hard-block writes to .pem files (extension signing keys)"
+          }
+        ]
+      }
+    ]
+  }
+}

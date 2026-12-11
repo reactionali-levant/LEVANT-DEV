@@ -1,0 +1,113 @@
+/* ── Hamburger trigger button ───────────────────────────── */
+#slr-menu-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  font-size: 24px;
+  font-weight: 700;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  background: #111;
+  border: 1px solid #333;
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+#slr-menu-btn:hover {
+  transform: translateY(-2px);
+  background: #1f1f1f;
+}
+
+#slr-menu-btn.slr-open {
+  background: #b32424;
+  transform: rotate(90deg);
+}
+
+/* ── Menu container (holds the action buttons) ──────────── */
+#slr-menu {
+  position: fixed;
+  bottom: 92px;
+  right: 24px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#slr-menu.slr-show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Shared menu button styles */
+.slr-menu-item {
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  transition: transform 0.1s ease, background 0.2s ease;
+  direction: rtl;
+}
+
+.slr-menu-item:hover { transform: translateY(-1px); }
+.slr-menu-item.slr-loading { background: #555 !important; cursor: wait; }
+.slr-menu-item.slr-success { background: #1a7f37 !important; }
+.slr-menu-item.slr-error { background: #b32424 !important; }
+
+/* Per-button colors */
+#slr-btn { background: #111; border: 1px solid #333; }
+#slr-btn:hover { background: #1f1f1f; }
+
+#slr-add-btn { background: #1a73e8; border: 1px solid #1557b0; }
+#slr-add-btn:hover { background: #1b66c9; }
+
+#slr-ds-btn { background: #6b21a8; border: 1px solid #581c87; }
+#slr-ds-btn:hover { background: #7a29bd; }
+
+#slr-all-btn { background: #d97706; border: 1px solid #b45309; }
+#slr-all-btn:hover { background: #ea7e0d; }
+
+/* ── Toast ──────────────────────────────────────────────── */
+#slr-toast {
+  position: fixed;
+  bottom: 92px;
+  right: 96px;
+  z-index: 2147483647;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  background: rgba(26, 127, 55, 0.95);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  max-width: 60vw;
+  direction: rtl;
+}
+
+#slr-toast.slr-show { opacity: 1; }

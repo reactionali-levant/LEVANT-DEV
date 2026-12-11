@@ -1,0 +1,20 @@
+From: Starlink <no-reply@starlink.com>
+Subject: Reset your Starlink password
+Date: Fri, 29 Aug 2026 10:20:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="alt-1"
+
+--alt-1
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Set a new password: https://www.starlink.com/auth/set-password?code=3D9f2c1e5a-7b44-4d31-9c0e-2ab8f6d31e07
+
+--alt-1
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<p><a href=3D"https://www.starlink.com/auth/set-password?code=3D9f2c1e5a-7b4=
+4-4d31-9c0e-2ab8f6d31e07&amp;lang=3Den">Set a new password</a></p>
+
+--alt-1--

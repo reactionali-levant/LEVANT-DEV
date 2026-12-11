@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+>
+    <testsuites>
+        <testsuite name="ExcelLab">
+            <directory>tests/Feature/ExcelLab</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="CACHE_STORE" value="array"/>
+        <!-- The whole point of this file: the module is mounted here and
+             nowhere else, so its tests run against real routes while the
+             default suite keeps production's shape. -->
+        <env name="EXCEL_LAB_ENABLED" value="true"/>
+        <env name="DB_CONNECTION" value="sqlite"/>
+        <env name="DB_DATABASE" value=":memory:"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="TELEGRAM_BOT_TOKEN" value="test-token"/>
+        <env name="TELEGRAM_WEBHOOK_SECRET" value="test-webhook-secret"/>
+        <env name="IMAP_HOST" value="imap.test"/>
+        <env name="IMAP_FIXED_PASSWORD" value="test-pass"/>
+        <env name="ACCOUNT_DEFAULT_DOMAIN" value="example.test"/>
+        <env name="ACCOUNT_ALIAS_PATTERNS" value="^m(\d+)$=foo{1}@{domain}|^a(\d+)$=bar{1}@{domain}"/>
+        <env name="ACCOUNT_DEFAULT_TEMPLATE" value="{0}@{domain}"/>
+    </php>
+</phpunit>

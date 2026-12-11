@@ -1,0 +1,28 @@
+From: Starlink <no-reply@starlink.com>
+Subject: Invoice INV-8842
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="MIX-m1"
+
+--MIX-m1
+Content-Type: multipart/alternative; boundary="ALT-m2"
+
+--ALT-m2
+Content-Type: text/plain; charset="UTF-8"
+
+Invoice INV-8842 is attached.
+
+--ALT-m2
+Content-Type: text/html; charset="UTF-8"
+
+<html><body><p>Invoice INV-8842 is attached.</p></body></html>
+
+--ALT-m2--
+
+--MIX-m1
+Content-Type: application/pdf; name="invoice.pdf"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="invoice.pdf"
+
+JVBERi0xLjQKJcOkw7zDtsOfCjIgMCBvYmoKPDwvTGVuZ3RoIDMgMCBSL0ZpbHRlcg==
+
+--MIX-m1--

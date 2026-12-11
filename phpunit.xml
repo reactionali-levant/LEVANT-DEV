@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         cacheDirectory=".phpunit.cache"
+>
+    <!--
+        Excel Lab is excluded from the default suites and runs from
+        phpunit.excel-lab.xml instead.
+
+        Not for tidiness. The module is unmounted in production, so the default
+        test environment leaves it unmounted too — otherwise the suite would be
+        testing a surface the server does not serve, and the route authorization
+        work in particular would be meaningless.
+
+        A per-test flag in setUp() is not enough: RefreshDatabase migrates once
+        for the whole run, so whether the module's tables exist would depend on
+        whether an Excel Lab test happened to be the first one executed. Its own
+        process, with the flag set for all of it, is the only arrangement where
+        both halves are honest.
+    -->
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+            <!-- Globs the shared system temp dir for acc-xlsx-* working files; a
+                 concurrent export test's in-flight file would be swept in. Serial. -->
+            <exclude>tests/Unit/Accounts/StreamedXlsxWriterTest.php</exclude>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+            <exclude>tests/Feature/ExcelLab</exclude>
+            <!-- Needs a real MySQL and spawns subprocesses; `composer test:mysql`
+                 runs it against phpunit.mysql.xml. Excluded rather than left to
+                 skip, so this suite's skip count stays meaningful. -->
+            <exclude>tests/Feature/Concurrency</exclude>
+            <!-- MySQL-only, and skips loudly elsewhere. See phpunit.mysql.xml. -->
+            <exclude>tests/Feature/MySql</exclude>
+            <!-- These read/write the one shared on-disk extensions dir
+                 (storage/app/private/extensions/*.zip), which is NOT isolated per
+                 paratest worker: one worker's packaging write races another's
+                 clean-dir assertion. They run in the Serial suite below so a
+                 parallel run (`composer test:par`) stays deterministic. A plain
+                 `composer test` runs every suite, so coverage is unchanged. -->
+            <exclude>tests/Feature/ExtensionsHubTest.php</exclude>
+            <exclude>tests/Feature/Admin/AdminExtensionsTest.php</exclude>
+            <exclude>tests/Feature/Console/UnifiedExtensionPackageTest.php</exclude>
+            <exclude>tests/Feature/Console/BuildExtensionReleaseTest.php</exclude>
+            <!-- Cache/clear the shared bootstrap/cache/routes-v7.php; a concurrent
+                 worker's app boot can require it mid-rewrite. Serial below. -->
+            <exclude>tests/Feature/RouteCacheCompatibilityTest.php</exclude>
+            <exclude>tests/Feature/TelegramContractTest.php</exclude>
+            <!-- Glob the shared system temp dir for acc-export-*/acc-xlsx-* to
+                 assert no working file leaks; a concurrent export test's in-flight
+                 file races that assertion. Serial below. -->
+            <exclude>tests/Feature/Accounts/AccountExportScalabilityTest.php</exclude>
+        </testsuite>
+        <testsuite name="Serial">
+            <file>tests/Feature/ExtensionsHubTest.php</file>
+            <file>tests/Feature/Admin/AdminExtensionsTest.php</file>
+            <file>tests/Feature/Console/UnifiedExtensionPackageTest.php</file>
+            <file>tests/Feature/Console/BuildExtensionReleaseTest.php</file>
+            <file>tests/Feature/Accounts/AccountExportScalabilityTest.php</file>
+            <file>tests/Unit/Accounts/StreamedXlsxWriterTest.php</file>
+            <file>tests/Feature/RouteCacheCompatibilityTest.php</file>
+            <file>tests/Feature/TelegramContractTest.php</file>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing"/>
+        <env name="APP_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="sqlite"/>
+        <env name="DB_DATABASE" value=":memory:"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="TELEGRAM_BOT_TOKEN" value="test-token"/>
+        <env name="TELEGRAM_WEBHOOK_SECRET" value="test-webhook-secret"/>
+        <!--
+            The intake bot reads its own secret. It was never pinned, so a test
+            posting to the intake webhook with config('starlink_intake.webhook_secret')
+            passed only where a developer's .env happened to supply one, and got
+            the middleware's 503 everywhere else. Tests that need it unset set ''
+            themselves.
+        -->
+        <env name="STARLINK_INTAKE_WEBHOOK_SECRET" value="test-intake-webhook-secret"/>
+        <!--
+            Pinned so the suite does not depend on a developer's .env.
+
+            Both of these are off in production today and the tests were written
+            against that. A local .env that turns either on — a manual Telegram
+            test, for instance — changed the behaviour of nineteen tests that
+            never mention them, and the failures pointed at the tests rather than
+            at the environment. A suite whose result depends on an untracked file
+            is a suite that cannot be trusted when it disagrees with you.
+
+            Tests that need either feature set it themselves with config()->set().
+        -->
+        <env name="STARLINK_INTAKE_ACTIVATION_WORKFLOW_ENABLED" value="false"/>
+        <env name="STARLINK_INTAKE_ACTIVATION_DATA_ENTRY_GROUP_ID" value=""/>
+        <env name="IMAP_HOST" value="imap.test"/>
+        <env name="IMAP_FIXED_PASSWORD" value="test-pass"/>
+        <env name="ACCOUNT_DEFAULT_DOMAIN" value="example.test"/>
+        <env name="ACCOUNT_ALIAS_PATTERNS" value="^m(\d+)$=foo{1}@{domain}|^a(\d+)$=bar{1}@{domain}"/>
+        <env name="ACCOUNT_DEFAULT_TEMPLATE" value="{0}@{domain}"/>
+    </php>
+</phpunit>

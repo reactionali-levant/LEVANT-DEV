@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>Levant OPS</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header>
+      <h1>Levant OPS</h1>
+      <p id="status" class="status"></p>
+    </header>
+
+    <section>
+      <label for="alias">البريد أو الاختصار</label>
+      <input id="alias" type="text" autocomplete="off" spellcheck="false" maxlength="120" />
+      <button id="fetch" type="button">احصل على الرمز</button>
+    </section>
+
+    <section id="result" class="result hidden" aria-live="polite"></section>
+
+    <footer>
+      <button id="open-options" type="button" class="link">الإعدادات</button>
+      <!--
+        What is actually installed in THIS browser.
+
+        Not decoration: an extension is the one component that cannot be
+        inspected from the server, so "the fix is deployed" and "the operator
+        is running it" are separate facts and only this one is checkable.
+        Diagnosing without it means asking somebody to read minified JS.
+        Version and matcher generation, nothing identifying, no secrets.
+      -->
+      <p id="build" class="build" dir="ltr"></p>
+    </footer>
+  </main>
+
+  <script src="strings.js"></script>
+  <script src="ops/device-identity.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

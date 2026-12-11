@@ -1,0 +1,21 @@
+import { strict as assert } from 'node:assert';
+import { activationNoticeMatches, normalizeActivationNotice, normalizeSenderBranches, refusesActivationNotice } from '../../resources/js/api/senderWorkspaceContract.js';
+const notice={version:'2026-11-18-v1',text:'⚠️ تنبيه مهم\nالنص المعتمد',accept_label:'أوافق وأتحمل مسؤولية الطلب',cancel_label:'إلغاء'};
+assert.deepEqual(normalizeActivationNotice(notice),notice);
+assert.equal(normalizeActivationNotice({...notice,text:' '}),null);
+assert.equal(normalizeActivationNotice({...notice,version:17}),null);
+assert.equal(normalizeActivationNotice(null),null);
+assert.equal(normalizeSenderBranches({activation_notice:notice}).activation_notice?.text,notice.text);
+assert.equal(normalizeSenderBranches({}).activation_notice,null);
+assert.ok(activationNoticeMatches(notice,{...notice}));
+for(const key of Object.keys(notice)) assert.equal(activationNoticeMatches(notice,{...notice,[key]:'changed'}),false,key);
+assert.equal(activationNoticeMatches(null,notice),false);
+assert.equal(activationNoticeMatches(notice,null),false);
+// A 422 that refuses the acknowledgement is told apart from the form's own refusals.
+assert.equal(refusesActivationNotice('validation_error',{activation_notice_version:['القيمة المختارة غير صالحة.']}),true);
+assert.equal(refusesActivationNotice('validation_error',{identifier_value:['هذا الحقل مطلوب.']}),false);
+assert.equal(refusesActivationNotice('place_unavailable',{activation_notice_version:['x']}),false);
+assert.equal(refusesActivationNotice('validation_error',null),false);
+assert.equal(refusesActivationNotice('validation_error',['activation_notice_version']),false);
+assert.equal(refusesActivationNotice(undefined,undefined),false);
+console.log('activation notice contract: normalization, stale-version/text/labels and stale-refusal checks passed');

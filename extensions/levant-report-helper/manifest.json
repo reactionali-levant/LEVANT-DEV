@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "اكستنشن التقارير",
+  "version": "1.0.4",
+  "description": "أداة داخلية لتجميع تقرير سريع عن الحساب ونسخه للحافظة.",
+  "permissions": ["clipboardWrite", "activeTab"],
+  "host_permissions": ["https://starlink.com/*", "https://api.telegram.org/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://starlink.com/account/*"],
+      "js": ["strings.js", "content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

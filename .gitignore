@@ -1,0 +1,100 @@
+# --- Dependencies / build artifacts ----------------------------------------
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/.vite
+*.tsbuildinfo
+/.phpunit.cache
+/.phpunit.result.cache
+.phpunit.result.cache
+
+# --- Storage & caches ------------------------------------------------------
+/storage/*.key
+/storage/pail
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/framework/cache/*
+!/storage/framework/cache/.gitkeep
+!/storage/framework/cache/data/
+/storage/framework/cache/data/*
+!/storage/framework/cache/data/.gitkeep
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitkeep
+/storage/framework/views/*
+!/storage/framework/views/.gitkeep
+/storage/framework/testing/*
+!/storage/framework/testing/.gitkeep
+/storage/app/private/*
+!/storage/app/private/.gitkeep
+/storage/app/public/*
+!/storage/app/public/.gitkeep
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+
+# --- Environment & secrets (CRITICAL — never commit) -----------------------
+.env
+.env.*
+!.env.example
+.env.backup
+.env.production
+.env.local
+.env.staging
+.env.testing.local
+auth.json
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+secrets/
+secrets.*
+
+# --- Editor / OS junk -----------------------------------------------------
+/.fleet
+/.idea
+/.vscode
+/.zed
+/.phpactor.json
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*~
+
+# --- Misc -----------------------------------------------------------------
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+yarn-debug.log
+*.sqlite
+*.sqlite-journal
+*.sqlite3
+database/*.sqlite
+database/database.sqlite
+
+# --- Chrome extension -----------------------------------------------------
+# Never commit a packed extension — it can be reverse-engineered to extract
+# anything the developer pasted in by mistake.
+extension/*.zip
+extension/*.crx
+extension/*.pem
+extension/dist/
+extension/build/
+extension/.config.local.js
+extension/.config.local.json
+
+# --- Local artisan / testing scratch -------------------------------------
+# Emitted by `npm run test:contract` (tsc -> node). Never committed.
+/.tmp
+/coverage
+/coverage.xml
+/.scannerwork
+
+# Browser suite artefacts
+/test-results
+/playwright-report
+/storage/app/private/ui-fixture.json

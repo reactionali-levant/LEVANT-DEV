@@ -1,0 +1,46 @@
+Return-Path: <bounces@starlink.com>
+From: Starlink <no-reply@starlink.com>
+To: m600@example.test
+Subject: Starlink Password Reset
+Date: Sat, 30 Aug 2026 09:02:11 +0000
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="OUTER-n1"
+
+--OUTER-n1
+Content-Type: multipart/alternative; boundary="INNER-n2"
+
+--INNER-n2
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+We received a request to reset your Starlink password.
+
+Set a new password:
+https://www.starlink.com/api/notifications/01JQ8ZK4M7X2N9V6C3B5T8W1RD
+
+Need help? https://www.starlink.com/support
+
+--INNER-n2
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<img src=3D"cid:logo" alt=3D"Starlink" width=3D"120">
+<p>We received a request to reset your Starlink password.</p>
+<p><a href=3D"https://www.starlink.com/api/notifications/01JQ8ZK4M7X2N9V6C3=
+B5T8W1RD">Set a new password</a></p>
+<p><a href=3D"https://www.starlink.com/support">Support</a> |
+<a href=3D"https://x.com/Starlink">Follow us</a></p>
+<img src=3D"https://open.starlink-mail.com/o.gif?id=3Dxyz" width=3D"1">
+</body></html>
+
+--INNER-n2--
+
+--OUTER-n1
+Content-Type: image/png; name="logo.png"
+Content-Transfer-Encoding: base64
+Content-ID: <logo>
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==
+
+--OUTER-n1--

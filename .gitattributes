@@ -1,2 +1,15 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# VBA sources are CRLF, and that is a requirement rather than a Windows habit:
+# the VBE's importer reads a module line by line and a `.bas` checked out with
+# LF imports as one malformed line. They have always been stored that way here.
+#
+# `whitespace=-trailing-space` turns off the trailing-space check for them
+# only. Without it `git diff --check` reads every CR as trailing whitespace and
+# reports a hundred false hits on any pack change, which trains people to run
+# the check and ignore it. Nothing about how the bytes are stored changes.
+*.bas whitespace=-trailing-space
+*.frm whitespace=-trailing-space
+integrations/levent-excel-sync/modules/forms/*.txt whitespace=-trailing-space
+
+# A UserForm's `.frx` holds its controls as an OLE blob. It is binary: diffing
+# it produces nothing a reader can use, and any newline translation corrupts it.
+*.frx binary

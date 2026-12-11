@@ -1,0 +1,17 @@
+import { strict as assert } from 'node:assert';
+import { readFileSync } from 'node:fs';
+import { pendingServiceSchedule } from '../../resources/js/api/providerServiceSchedule.js';
+const schedule = { kind: 'provider_service_end', state: 'scheduled', effective_at: '2026-11-20T03:15:00+03:00' };
+assert.deepEqual(pendingServiceSchedule(schedule), { state: 'scheduled', date: '2026-11-20 00:15:00 UTC' });
+assert.equal(pendingServiceSchedule({ ...schedule, effective_at: '2000-01-01T00:00:00Z' })?.state, 'scheduled', 'clock alone cannot change state');
+assert.equal(pendingServiceSchedule({ ...schedule, state: 'due_unverified' })?.state, 'due_unverified');
+for (const state of ['cancelled', 'fulfilled', 'unknown']) assert.equal(pendingServiceSchedule({ ...schedule, state }), null);
+for (const value of [null, undefined, {}, [], { ...schedule, kind: 'pause' }]) assert.equal(pendingServiceSchedule(value), null);
+for (const effective_at of [null, 'secret', '2026-11-20T03:15:00']) assert.equal(pendingServiceSchedule({ ...schedule, effective_at })?.date, null);
+const page = readFileSync('resources/js/pages/StarlinkAccountsPage.tsx', 'utf8');
+assert.ok(page.includes('pendingServiceSchedule(account.service_end_schedule)'));
+assert.ok(page.includes('ar.accounts_service_end_due'));
+assert.ok(page.includes('statusCellStyle(account.service_status,'), 'schedule must not own canonical status colouring');
+const strings = readFileSync('resources/js/i18n/ar.ts', 'utf8');
+assert.ok(strings.includes('حان موعد الإيقاف المجدول؛ بانتظار تأكيد الحالة من Starlink'));
+console.log('Provider schedule display: UTC, explicit pending, no status inference passed.');

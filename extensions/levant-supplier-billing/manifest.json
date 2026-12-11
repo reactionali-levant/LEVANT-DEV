@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "تسجيل الفوترة",
+  "version": "0.12.1",
+  "description": "أداة داخلية لتسجيل مبلغ الدفع بالدولار للحساب المحدد.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://starlink.com/*",
+    "https://www.starlink.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://starlink.com/*",
+        "https://www.starlink.com/*"
+      ],
+      "js": [
+        "date-format.js",
+        "daily-view.js",
+        "invoice-attribution.js",
+        "panel-position.js",
+        "review-queue.js",
+        "cycle-fallback.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://starlink.com/*",
+        "https://www.starlink.com/*"
+      ],
+      "js": [
+        "inject.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'self'"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "manifest_version": 3,
+  "name": "Levant OPS",
+  "version": "0.25.0",
+  "description": "أداة داخلية لجلب رموز التحقق من البريد وتنفيذ العمليات التشغيلية وإرسال التقرير.",
+  "minimum_chrome_version": "114",
+
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmtkceVRXQMHpRGrP/NI3l6DOl8QqA3WNDKOCOAJjts2phiaGEdWslLexqopiwR/fcuk7ZE/irS79A7H9KwrYNKUS7HKnEILCD8HE09H3B+JN5wRFmFwTwnMrD7cQz1ySHOrw0+FywX08prnOrk5Hgo/mkQF28ocm4af0zbbHfTatKXFPcNpbTbL/VxSsDMWxjRBlZ9LTr4djVxqbiKQQEDKfd+Wby4qVgi8esYG5K8jgs8Exbmk4onHNww9wVQ6vvYJCRh8UgzrQZ4Ajtm0Zio7/EU3TDJ9NRIY+gJYF+b0k+NFYZDoNX51fm7P04ysgSNWN+LIHf3hGgVluo0H1XQIDAQAB",
+
+  "permissions": [
+    "storage",
+    "clipboardWrite"
+  ],
+
+  "host_permissions": [
+    "https://starlink.com/*",
+    "https://www.starlink.com/*"
+  ],
+
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://starlink.com/auth/*",
+        "https://www.starlink.com/auth/*",
+        "https://starlink.com/account/*",
+        "https://www.starlink.com/account/*"
+      ],
+      "js": ["strings.js", "ops/action-catalog.js", "ops/action-registry.js", "content.js", "ops/sign-in-assist.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://starlink.com/*",
+        "https://www.starlink.com/*"
+      ],
+      "js": ["strings.js", "ops/billing-decision.js", "ops/billing-recovery.js", "ops/billing-replacement.js", "ops/billing-contact-access.js", "ops/account-context.js", "ops/device-identity.js", "ops/report-values.js", "ops/provider-snapshot.js", "ops/sync-result.js", "ops/line-state.js",
+        "ops/reactivation.js", "ops/operation-events.js", "ops/reactivation-flow.js", "ops/plan-change.js", "ops/data-block-change.js", "ops/plan-change-flow.js", "ops/post-operation-sync.js", "ops/action-catalog.js", "ops/action-registry.js", "ops/shortcuts.js", "ops/provider-reads.js", "ops/usage-analysis.js", "ops/workspace-model.js", "ops/workspace-controller.js", "ops/subscription-evidence.js", "ops/inventory-report.js", "ops/diagnostics-report.js", "ops/overlay.js", "ops/ops.js"],
+      "css": ["ops/ops.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": [
+        "https://starlink.com/*",
+        "https://www.starlink.com/*"
+      ]
+    }
+  ],
+
+  "action": {
+    "default_title": "Levant OPS",
+    "default_popup": "popup.html"
+  },
+
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'self'"
+  }
+}
